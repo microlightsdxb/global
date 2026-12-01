@@ -464,9 +464,6 @@ body {
    @apply text-gray-600;
  }
 
- @layer components {
-
-   /* Section spacing (scoped to .v2-layout so it can't override the live .section-spacing) */
     .section-spacing {
      padding-block: var(--section-space);
    }
@@ -480,9 +477,6 @@ body {
    }
 .heroTitle {
   font-size: clamp(32px, calc(55 * 100vw / 1920), 55px);
-  /* 32px → 55px at 1920 */
   line-height: 1.2727272727;
   letter-spacing: -0.01em;
 }
-
- }
