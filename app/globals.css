@@ -38,6 +38,8 @@
   --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
   --sidebar-border: oklch(0.929 0.013 255.508);
   --sidebar-ring: oklch(0.704 0.04 256.788);
+  --section-space: clamp(60px, calc(120 * 100vw / 1920), 120px);
+    /* 60px → 120px at 1920 */
 }
 
 @theme inline {
@@ -460,4 +462,27 @@ body {
 
  .blog-content tbody tr td:not(:first-child) {
    @apply text-gray-600;
+ }
+
+ @layer components {
+
+   /* Section spacing (scoped to .v2-layout so it can't override the live .section-spacing) */
+    .section-spacing {
+     padding-block: var(--section-space);
+   }
+
+  .section-top-spacing {
+     padding-top: var(--section-space);
+   }
+
+    .section-bottom-spacing {
+     padding-bottom: var(--section-space);
+   }
+.heroTitle {
+  font-size: clamp(32px, calc(55 * 100vw / 1920), 55px);
+  /* 32px → 55px at 1920 */
+  line-height: 1.2727272727;
+  letter-spacing: -0.01em;
+}
+
  }

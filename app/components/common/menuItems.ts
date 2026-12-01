@@ -64,7 +64,7 @@ export const menuItems: MenuItem[] = [
       url:"/sustainability",
     },
     {
-      title:"Blog",
+      title:"Blogs",
       url:"/blog",
     },
   ]

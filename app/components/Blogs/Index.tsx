@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React from "react";
 import Banner from "./sections/Banner";
 import Bloglist from "./sections/Bloglist";
 import useSWR from "swr";

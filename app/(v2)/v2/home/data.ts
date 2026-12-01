@@ -90,7 +90,7 @@ const SECTORS_DIR = "/assets/img/v2/home/sectos";
 export const sectorsData: SectorsData = {
   title: "Lighting Built\nAround Your Sector",
   description:
-    "Every space makes different demands on light. From creating inviting environments to enhancing functionality and performance, the right lighting approach depends on the needs of each sector.",
+    "Each sector needs a different lighting approach. Retail depends on product display, while hospitality depends on atmosphere. As a lighting design company, Microlights designs to the needs of each sector. Choose yours below. ",
   bgImage: `${SECTORS_DIR}/bg.png`,
   sectors: [
     {
@@ -203,33 +203,33 @@ const WHAT_WE_DO_DIR = "/assets/img/v2/home/whatWeDo";
 export const whatWeDoData: WhatWeDoData = {
   title: "What We Do",
   description:
-    "Lighting design, manufacturing, supply and project management — all under one roof. From concept to completion, we bring expertise, precision and experience to every stage.",
+    "Microlights is a lighting company that handles design, manufacturing, supply and project management itself. You deal with one partner and one point of contact, from brief to handover.",
   bgImage: `${WHAT_WE_DO_DIR}/bg.png`,
   services: [
     {
       title: "Lighting Design",
-      description: "Concept-to-spec design tailored to each project.",
+      description: "Concept to specification, shaped around each project.",
       image: `${WHAT_WE_DO_DIR}/items/1.jpg`,
-      alt: "Lobby with sculpted ceiling light lines and wall shelving",
+      alt: "Lighting Design",
       href: "/services/lighting-design",
     },
     {
       title: "Lighting Manufacturing",
-      description: "In-house production of custom luminaires.",
+      description: "Custom luminaires made in-house to your specification. ",
       image: `${WHAT_WE_DO_DIR}/items/Lighting-Manufacturing.jpg`,
-      alt: "Team reviewing luminaire designs in a studio",
+      alt: "Lighting Manufacturing",
     },
     {
       title: "Lighting Supply",
-      description: "Bulk and project-based supply, fulfilled direct.",
+      description: "Bulk and project-based supply, delivered direct. ",
       image: `${WHAT_WE_DO_DIR}/items/Lighting-Supply.jpg`,
-      alt: "Restaurant dining room with a crystal chandelier and lit screens",
+      alt: "Lighting Supply",
     },
     {
       title: "Project Management",
-      description: "One point of accountability to handover.",
+      description: "One point of accountability through to handover.",
       image: `${WHAT_WE_DO_DIR}/items/4.jpg`,
-      alt: "Two site engineers in safety gear walking through a construction site",
+      alt: "Project Management",
       href: "/services/project-management",
     },
   ],
@@ -244,9 +244,9 @@ export type CtaBannerData = {
 };
 
 export const ctaBannerData: CtaBannerData = {
-  title: "Have a project in mind?",
+  title: "Have a project in mind? ",
   description:
-    "Send us the drawings, the brief, or just the idea. Our team comes back within one working day with a specification and an indicative cost.",
+    "Send us your drawings, a brief or an idea for your lighting supply. We will return a specification and indicative cost within one working day. Send your project now. ",
   bgImage: "/assets/img/v2/home/cta/bg.jpg",
   cta: { label: "Talk To Us", href: "/contact-us" },
 };
