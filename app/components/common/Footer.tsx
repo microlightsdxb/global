@@ -1,118 +1,138 @@
-'use client'
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { FaLinkedin, FaInstagram, FaFacebookF } from "react-icons/fa";
-/* import { BsWhatsapp } from "react-icons/bs"; */
-import { FiArrowUpRight } from "react-icons/fi";
-import { motion } from 'framer-motion';
+import React from "react";
 import { useStore } from "@/app/store/productType";
 import BrochureDownloadModal from "@/app/components/common/BrochureDownloadModal";
+import BoxButton from "./BoxButton";
+import Reveal, { REVEAL_STAGGER } from "./Reveal";
+import { footerData } from "./footerData";
 
+const ContactLink = ({ href, label, icon }: { href: string; label: string; icon: string }) => (
+  <a href={href} className="flex items-center gap-[8px] text-footer text-[#7D7D7D] transition-colors duration-300 hover:text-black">
+    <span className="flex items-center justify-center w-[30px] h-[30px] shrink-0 rounded-full bg-black">
+      <Image src={icon} alt="" width={20} height={20} unoptimized className="block w-[20px] h-[20px] max-w-none pointer-events-none" />
+    </span>
+    {label}
+  </a>
+);
+
+const linkClass = "block w-fit text-footer leading-[2.05882353] text-[#7D7D7D] transition-[color,translate] duration-300 ease-out hover:text-black hover:translate-x-[3px]";
 
 const Footer = () => {
-  const setType = useStore((state) => state.setType)
-
+  const setType = useStore((state) => state.setType);
+  const { contacts } = footerData;
 
   return (
-    <footer className="pt-[60px] lg:pt-[80px] 2xl:pt-[120px] pb-[40px]">
+    <footer className="bg-white pt-[clamp(68px,calc(135*100vw/1920),135px)] pb-[42px]">
       <div className="container">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8"   >
-          <motion.div className="flex" initial={{ opacity: 0, y: -50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0, duration: 0.9 }}
-            viewport={{ once: true, amount: 0.8 }}
-          >
-            {/* Quick Links */}
-            <div className="w-1/2">
-              <p className="text-lg text-primary !mb-4 md:!mb-[35px] leading-none">Quick Links</p>
-              <ul className="text-gray-500 mt-4 space-y-2">
-                <li className="transition-all ease-in-out duration-500 group hover:translate-x-1">
-                  <Link className="text-xs text-[#7D7D7D] group-hover:text-black" href="/about-us">About Microlights</Link>
-                </li>
-                <li className="transition-all ease-in-out duration-500 group hover:translate-x-1">
-                  <Link className="text-xs text-[#7D7D7D] group-hover:text-black" href="/sustainability">Sustainability</Link>
-                </li>
-                <li className="transition-all ease-in-out duration-500 group hover:translate-x-1">
-                  <Link className="text-xs text-[#7D7D7D] group-hover:text-black" href="/projects">Projects</Link>
-                </li>
-                <li className="transition-all ease-in-out duration-500 group hover:translate-x-1">
-                  <Link className="text-xs text-[#7D7D7D] group-hover:text-black" href="/blog">Blog</Link>
-                </li>
-                <li className="transition-all ease-in-out duration-500 group hover:translate-x-1">
-                  <Link className="text-xs text-[#7D7D7D] group-hover:text-black" href="/sitemap">Sitemap</Link>
-                </li>
+        <div className="grid grid-cols-1 gap-[40px] sm:grid-cols-2 xl:flex xl:gap-0">
+          {/* Brand */}
+          <Reveal className="xl:flex-1 xl:min-w-0 xl:pr-[clamp(24px,calc(40*100vw/1920),40px)]">
+            <Link href="/" aria-label="Microlights home">
+              <Image src="/assets/img/logo.svg" alt="Lighting Solutions Dubai" title="Microlights" width={220} height={58} className="pointer-events-none w-[clamp(160px,calc(160px+(100vw-375px)*60/1545),220px)] h-auto" />
+            </Link>
+            <p className="mt-[30px] max-w-[360px] text-footer text-[#7D7D7D] !mb-0">{footerData.description}</p>
 
-              </ul>
+            <div className="mt-[42px] flex flex-col gap-[13px]">
+              <div className="flex flex-wrap gap-x-[28px] gap-y-[13px]">
+                <ContactLink href={contacts.phone.href} label={contacts.phone.label} icon="/assets/img/icons/footer/contact/phone.svg" />
+                <ContactLink href={contacts.mobile.href} label={contacts.mobile.label} icon="/assets/img/icons/footer/contact/phone2.svg" />
+              </div>
+              <ContactLink href={contacts.email.href} label={contacts.email.label} icon="/assets/img/icons/footer/contact/mail.svg" />
             </div>
+          </Reveal>
 
-            {/* Products */}
-            <div className="w-1/2">
-              <p className="text-lg text-primary !mb-4 md:!mb-[35px] leading-none">Products</p>
-              <ul className="text-gray-500 mt-4 space-y-2">
-                <li className="transition-all ease-in-out duration-500 group hover:translate-x-1" onClick={() => { setType("Indoor") }}>
-                  <Link className="text-xs text-[#7D7D7D] group-hover:text-black" href="/lighting-products">Indoor Lighting</Link>
+          {/* Quick Links */}
+          <Reveal delay={REVEAL_STAGGER} className="xl:w-[calc(220*100vw/1920)] xl:min-w-fit xl:max-w-[220px] xl:shrink-0">
+            <p className="text-subtitle-2 text-black !mb-0">Quick Links</p>
+            <ul className="mt-[30px]">
+              {footerData.quickLinks.map((link) => (
+                <li key={link.label}>
+                  <Link href={link.href} className={linkClass}>
+                    {link.label}
+                  </Link>
                 </li>
-                <li className="transition-all ease-in-out duration-500 group hover:translate-x-1" onClick={() => { setType("Outdoor") }}>
-                  <Link className="text-xs text-[#7D7D7D] group-hover:text-black" href="/lighting-products">Outdoor Lighting</Link>
+              ))}
+            </ul>
+          </Reveal>
+
+          {/* Products */}
+          <Reveal delay={REVEAL_STAGGER * 2} className="xl:w-[calc(220*100vw/1920)] xl:min-w-fit xl:max-w-[220px] xl:shrink-0 xl:ml-[clamp(24px,calc(30*100vw/1920),30px)]">
+            <p className="text-subtitle-2 text-black !mb-0">Products</p>
+            <ul className="mt-[30px]">
+              {footerData.products.map((link) => (
+                <li key={link.label}>
+                  <Link href={link.href} onClick={() => setType(link.type)} className={linkClass}>
+                    {link.label}
+                  </Link>
                 </li>
-                <li className="transition-all ease-in-out duration-500 group hover:translate-x-1" onClick={() => { setType("Industrial") }}>
-                  <Link className="text-xs text-[#7D7D7D] group-hover:text-black" href="/lighting-products">Industrial Lighting</Link>
-                </li>
-              </ul>
-            </div>
-          </motion.div>
-          <motion.div className="" initial={{ opacity: 0, y: -50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0, duration: 0.9 }}
-            viewport={{ once: true, amount: 0.8 }}>
-            <div className="md:flex gap-3 justify-between items-center bg-primary p-[20px] lg:p-[25px] 2xl:p-[35px] mb-[30px] lg:mb-[90px]">
-              <span className="text-lg md:text-md xl:text-lg text-white">Download Brochure</span>
-              <div className="flex mt-4 md:mt-0">
-                <BrochureDownloadModal brochureUrl="/api/download">
-                  <button
-                    type="button"
-                    className="flex gap-[20px] items-center border-t border-white text-sm text-white border-solid leading-none pt-[12px] transition-colors duration-300 group"
+              ))}
+            </ul>
+          </Reveal>
+
+          {/* Socials & brochure */}
+          <Reveal delay={REVEAL_STAGGER * 3} className="flex flex-col justify-between gap-[40px] xl:w-[clamp(360px,calc(521*100vw/1920),521px)] xl:shrink-0 xl:ml-[clamp(16px,calc(20*100vw/1920),20px)]">
+            <BrochureDownloadModal brochureUrl="/api/download">
+              <BoxButton
+                label="Download Brochure"
+                tone="dark"
+                icon={<Image src="/assets/img/icons/download.svg" alt="" width={40} height={40} unoptimized className="block w-[40px] h-[40px] max-w-none shrink-0 pointer-events-none transition-[filter] duration-300 group-hover:brightness-0" />}
+                fullWidth
+                size="large"
+              />
+            </BrochureDownloadModal>
+
+            <div className="flex gap-[8px] xl:justify-end">
+              {footerData.socials.map((social) => {
+                const isPlaceholder = social.href === "#";
+                return (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    {...(isPlaceholder ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+                    aria-label={social.label}
+                    className="group flex items-center justify-center w-[41px] h-[41px] rounded-full bg-black transition-transform duration-300 ease-out hover:-translate-y-[4px]"
                   >
-                    <span className="transition-transform duration-300 group-hover:translate-x-1">
-                      Download
-                    </span>
-                    <FiArrowUpRight className="text-[22px] text-white transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
-                  </button>
-                </BrochureDownloadModal>
-              </div>
+                    <Image
+                      src={social.icon}
+                      alt=""
+                      width={15}
+                      height={15}
+                      unoptimized
+                      className="h-[15px] w-auto transition-transform duration-300 ease-out group-hover:scale-110 pointer-events-none"
+                    />
+                  </a>
+                );
+              })}
             </div>
-
-            <div className="flex flex-col md:flex-row justify-between items-center mt-10 border-b pb-[30px]">
-              <div className="flex space-x-[10px]">
-                <Link href="https://www.linkedin.com/company/microlights/" target="_blank" className="group hover:-translate-y-1 transition-all ease-in-out duration-500 text-white bg-primary rounded-full text-center flex justify-center items-center w-[40px] h-[40px]">
-                  <FaLinkedin size={18} className="group-hover:scale-111 transition-all ease-in-out duration-500" />
-                </Link>
-                <Link href="https://www.instagram.com/microlightsgroup/" target="_blank" className="group hover:-translate-y-1 transition-all ease-in-out duration-500 text-white bg-primary rounded-full text-center flex justify-center items-center  w-[40px] h-[40px]">
-                  <FaInstagram size={18} className="group-hover:scale-111 transition-all ease-in-out duration-500" />
-                </Link>
-                <Link href="https://www.facebook.com/MicrolightsGroup" target="_blank" className="group hover:-translate-y-1 transition-all ease-in-out duration-500 text-white bg-primary rounded-full text-center flex justify-center items-center  w-[40px] h-[40px]">
-                  <FaFacebookF size={18} className="group-hover:scale-111 transition-all ease-in-out duration-500" />
-                </Link>
-              </div>
-
-              <div className="flex space-x-6 mt-4 md:mt-0">
-                <Image src={'/assets/img/icons/fticons.svg'} width={150} height={30} className="w-auto" alt="ftr" />
-              </div>
-            </div>
-            <div className="text-primary/50 text-center mt-6 text-[12px] flex xl:flex-row flex-col justify-between">
-              <p style={{marginBottom: "0px"}}>&copy;2026 Lighting Solutions - microlights.com. All rights reserved. | <span className="text-primary/35 text-[11px] ">by</span> <a className="text-primary/35 text-[11px] transition-all ease-in-out duration-500 hover:text-black/60" href="https://www.globalsurf.ae/" target="_blank">GS Digital</a> </p>
-           <div className="flex space-x-2 items-center mt-3 xl:mt-0 justify-center">
-                <Link href="/privacy-policy" className=" border-r pr-2 last:border-r-0 last:pr-0 transition-all ease-in-out duration-500 hover:text-black">Privacy Policy</Link>
-                <Link href="/terms-and-conditions" className=" border-r pr-4 last:border-r-0 last:pr-0 transition-all ease-in-out duration-500 hover:text-black">Terms & Conditions</Link>
-              </div>
-            </div>
-            {/* sdfv */}
-          </motion.div>
+          </Reveal>
         </div>
 
-        {/*   <Link href="#" className="text-green-500 text-3xl mt-4 md:mt-0 fixed">
-          <BsWhatsapp />
-        </Link> */}
+        {/* Bottom bar */}
+        <Reveal className="mt-[clamp(52px,calc(105*100vw/1920),105px)] border-t border-black/35 pt-[34px] flex flex-col gap-[20px] xl:flex-row xl:items-center xl:gap-0">
+          <p className="text-[13px] leading-[2.46153846] tracking-normal text-black/50 opacity-50 !mb-0">
+            {footerData.copyright} |{" "}
+            <a href="https://www.globalsurf.ae/" target="_blank" rel="noopener noreferrer" className="transition-colors duration-300 hover:text-black/60">
+              by GS Digital
+            </a>
+          </p>
+
+          <div className="flex items-center text-[13px] leading-[2.46153846] tracking-normal text-black/50 opacity-50 xl:ml-[166px]">
+            {footerData.legal.map((link, index) => (
+              <React.Fragment key={link.label}>
+                {index > 0 && <span className="mx-[10px]">|</span>}
+                <Link href={link.href} className="transition-colors duration-300 hover:text-black">
+                  {link.label}
+                </Link>
+              </React.Fragment>
+            ))}
+          </div>
+
+          {/* Certifications */}
+          <Image src="/assets/img/icons/fticons.svg" alt="CE, RoHS and CB certified" width={220} height={30} unoptimized className="xl:ml-auto h-[30px] w-auto pointer-events-none" />
+        </Reveal>
       </div>
     </footer>
   );

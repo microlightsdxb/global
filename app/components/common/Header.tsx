@@ -3,17 +3,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
-import { FiArrowUpRight } from "react-icons/fi";
-import { HoveredLink, Menu, MenuItem } from "../ui/navbar-menu";
+import { HoveredLink, Menu, MenuItem } from "./navbar-menu";
 import { menuItems } from "./menuItems";
 import MobileNav from "./MobileNav";
+import BoxButton from "./BoxButton";
 import { useStore } from "@/app/store/productType";
 
-// Define the type for menu items
 type MenuItemType = {
   title: string;
   url: string;
-  children?: { title: string; url: string }[]; // `children` is optional
+  children?: { title: string; url: string }[];
 };
 
 const Header = () => {
@@ -35,11 +34,56 @@ const Header = () => {
     fetchServices()
   },[])
 
+  // Hide on scroll down, show on scroll up
+  const [hidden, setHidden] = useState(false);
+
+  // Entrance starts on mount, in the same pass as the hero title's motion
+  const [entered, setEntered] = useState(false);
+  useEffect(() => setEntered(true), []);
+
+  useEffect(() => {
+    const TOP_ZONE = 80;
+    const MIN_DELTA = 6;
+    let lastY = window.scrollY;
+    let ticking = false;
+
+    const update = () => {
+      const y = window.scrollY;
+      const delta = y - lastY;
+
+      if (y <= TOP_ZONE) {
+        setHidden(false);
+      } else if (Math.abs(delta) >= MIN_DELTA) {
+        setHidden(delta > 0);
+      }
+
+      if (Math.abs(delta) >= MIN_DELTA || y <= TOP_ZONE) lastY = y;
+      ticking = false;
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const isHidden = hidden && !active;
+
   return (
-    <header className="lg:py-[22px] fixed w-full z-10 bg-white shadow-xs">
+    <header
+      // Translate only while hidden — a transform would break MobileNav's fixed drawer
+      className={`${entered ? "v2-header-in" : "v2-header-pre"} lg:py-[22px] fixed top-0 w-full z-50 bg-white shadow-xs transition-[translate] duration-500 ease-in-out ${
+        isHidden ? "-translate-y-full" : ""
+      }`}
+    >
       <MobileNav />
       <div className="container-fluid left-spacing pr-[47px] lg:flex items-center justify-between gap-20 hidden">
-        {/* Logo Section */}
+        {/* Logo */}
         <div className="logo-sec">
           <Link href="/" onClick={()=>{setScrollToSection('')}}>
           <Image
@@ -48,12 +92,13 @@ const Header = () => {
             title="Microlights" 
             width={220}
             height={58}
+            className="pointer-events-none w-[clamp(180px,calc(180px+(100vw-1024px)*40/896),220px)] h-auto"
           />
           </Link>
         </div>
 
-        {/* Navigation Menu */}
-        <div className="flex items-center gap-[150px]">
+        {/* Navigation */}
+        <div className="flex items-center gap-[60px]">
           <Menu setActive={setActive}>
             {menuItems.map((menuItem: MenuItemType, index) => (
               <MenuItem
@@ -62,9 +107,8 @@ const Header = () => {
                 active={active}
                 url={menuItem.url}
                 item={menuItem.title}
-                nomenu={!menuItem.children?.length} // If no submenu, set `nomenu=true`
+                nomenu={!menuItem.children?.length}
               >
-                {/* Render submenus only if `children` exist */}
                 {menuItem.title == "Services" && services.map((service: {name:string,slug:string}, subIndex) => (
                   <HoveredLink href={`/services/${service.slug}`} key={subIndex}>
                     <div className="hover:bg-black/5 pl-3 pr-[80px] py-2 rounded-[8px] transition-transform duration-300 hover:scale-105 flex justify-between items-center">
@@ -96,18 +140,8 @@ const Header = () => {
             ))}
           </Menu>
 
-          {/* Contact Button */}
-          <div className="rghtsd">
-          <Link
-  href="/contact-us"
-  className="flex gap-[20px] items-center border-t border-primary text-sm text-primary border-solid leading-none pt-[12px]   transition-colors duration-300 group"
->
-  <span className="transition-transform duration-300 group-hover:translate-x-1">
-    Contact
-  </span>
-  <FiArrowUpRight className="text-[22px] text-[#7D7D7D] transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
-</Link>
-          </div>
+          {/* Contact */}
+          <BoxButton href="/contact-us" label="Contact" tone="dark" />
         </div>
       </div>
     </header>

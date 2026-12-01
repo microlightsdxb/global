@@ -6,10 +6,9 @@ import "../(v2)/v2/v2.css";
 import SmoothScroll from "../components/common/SmoothScroll";
 import Header from "../components/common/Header";
 import Footer from "../components/common/Footer";
+import FloatingContact from "../components/common/FloatingContact";
 import { Toaster } from "@/components/ui/sonner"
-import parse from 'html-react-parser'
 import Script from 'next/script'
-import HeadInjector from "../components/common/HeadInjector";
 
 const parkinSans = Parkinsans({
   variable: "--font-parkin-sans",
@@ -63,6 +62,7 @@ export default async function RootLayout({
         {children}
         <Toaster />
         <Footer />
+        <FloatingContact />
       </body>
     </>
   );

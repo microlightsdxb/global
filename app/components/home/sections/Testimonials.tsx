@@ -1,115 +1,108 @@
 "use client";
 
+import React, { useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Pagination } from "swiper/modules";
+import { EffectFade } from "swiper/modules";
+import type { Swiper as SwiperClass } from "swiper";
 import "swiper/css";
-import "swiper/css/pagination";
-import Image from "next/image";
-import { motion } from 'framer-motion';
-import { Home } from "@/types/Home";
-import { useEffect, useRef, useState } from "react";
-import { useStore } from "@/app/store/productType";
+import "swiper/css/effect-fade";
+import SliderNav from "@/app/components/v2/common/SliderNav";
+import Reveal, { REVEAL_STAGGER } from "@/app/components/v2/common/Reveal";
+import type { TestimonialsData } from "@/app/(v2)/v2/home/data";
 
+const TestimonialsSec = ({ data }: { data: TestimonialsData }) => {
+  const swiperRef = useRef<SwiperClass | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
 
-const slideVariant = {
-  hidden: { opacity: 0, y: 50 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.2, duration: 0.6, ease: "easeOut" },
-  }),
-};
+  const testimonials = data?.testimonials ?? [];
+  if (!testimonials.length) return null;
 
-
-
-const Testimonials: React.FC<{ data: Home }> = ({ data }: { data: Home }) => {
-
-  const [activeTestimonialReadMore, setActiveTestimonialReadMore] = useState<string | null>(null);
-
-  const testimonialsRef = useRef<HTMLDivElement | null>(null);
-const {scrollToSection} = useStore()
-
-  const toggleReadMore = (id: string) => {
-    setActiveTestimonialReadMore(prev => (prev === id ? null : id));
-  };
-
-  useEffect(() => {
-    if (scrollToSection === "testimonials" && testimonialsRef?.current) {
-    const scrollToTestimonials = async () => {
-      await new Promise((resolve) => setTimeout(resolve, 1500));
-      window.scrollTo({
-        top: testimonialsRef.current?.offsetTop ? testimonialsRef.current.offsetTop: 0,
-        behavior: "smooth",
-      });
-    };
-    scrollToTestimonials();
-  }
-  }, [scrollToSection]);
-
-
+  const hasMany = testimonials.length > 1;
 
   return (
-    <section className="section-spacing relative text-white" ref={testimonialsRef}>
-      <figure className="absolute bg-primary w-full h-full inset-0 -z-10">
-        <Image src={'/assets/img/banner/testimonial.jpg'} width={1900} height={900} alt="bnr" className="w-full h-full absolute object-center object-cover" />
-      </figure>
-      <div className="container">
-        <div className="mb-[30px] lg:mb-[80px]">
-          <h2 className="text-xl leading-none">Testimonials</h2>
+    <section className="section-spacing">
+      <div className="container flex flex-col gap-[50px] lg:flex-row lg:justify-between">
+        {/* Heading */}
+        <div className="flex flex-col justify-between gap-[40px] lg:max-w-[470px]">
+          <div>
+            <Reveal>
+              <h2 className="section-title text-black">{data.title}</h2>
+            </Reveal>
+            <Reveal delay={REVEAL_STAGGER}>
+              <p className="mt-[30px] text-description text-[#555555] !mb-0">{data.description}</p>
+            </Reveal>
+          </div>
+          {hasMany && (
+            <Reveal delay={REVEAL_STAGGER * 2}>
+              <SliderNav
+                onPrev={() => swiperRef.current?.slidePrev()}
+                onNext={() => swiperRef.current?.slideNext()}
+              />
+            </Reveal>
+          )}
         </div>
-        <Swiper
-          modules={[Pagination]}
-          slidesPerView={1}
-          spaceBetween={20}
-          loop={false}
-          pagination={{ clickable: true }}
-          breakpoints={{
-            768: { slidesPerView: 2 },
-            1024: { slidesPerView: 3 },
-          }}
-          className="tsmnls"
-        >
-          {data?.testimonials?.map((testimonial, i) => (
-            <SwiperSlide key={testimonial._id}>
-              <motion.div className="pt-[40px] relative before:absolute before:h-[1px] before:w-full before:top-0 before:bg-white itms" initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.5 }}
-                variants={slideVariant}
-                custom={i}>
-                <div className="lg:min-h-[200px]">
-                  <p className="text-sm leading-relaxed text-[#B8B8B8]">
-                    {testimonial.content.split(" ").length > 40 && activeTestimonialReadMore !== testimonial._id
-                      ? testimonial.content.split(" ").slice(0, 40).join(" ") + "..."
-                      : <motion.span initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.5 }} variants={slideVariant} custom={i}>{testimonial.content}</motion.span>}
 
-                    {testimonial.content.split(" ").length > 40 && (
-                      <motion.span initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.5 }} variants={slideVariant} custom={i}
-                        className="text-white cursor-pointer ml-2"
-                        onClick={() =>
-                          toggleReadMore(testimonial._id)
-                        }
-                      >
-                        {activeTestimonialReadMore === testimonial._id ? " Read Less" : " Read More"}
-                      </motion.span>
-                    )}
-                  </p>
-                </div>
+        {/* Slider */}
+        <Reveal delay={REVEAL_STAGGER} className="flex gap-[24px] md:gap-[70px] min-w-0 lg:w-[908px] lg:max-w-[60%]">
+          {/* <Image
+            src="/assets/img/icons/quote.svg"
+            alt=""
+            width={98}
+            height={89}
+            unoptimized
+            className="hidden md:block w-[clamp(60px,calc(98*100vw/1920),98px)] h-auto self-start shrink-0 pointer-events-none"
+          /> */}
 
+          <div className="min-w-0 flex-1">
+            {hasMany && (
+              <div className="flex gap-(--space-60)">
+                {testimonials.map((_, index) => {
+                  const isActive = index === activeIndex;
+                  return (
+                    <button
+                      key={index}
+                      type="button"
+                      aria-label={`Show testimonial ${index + 1}`}
+                      aria-current={isActive}
+                      onClick={() => swiperRef.current?.slideToLoop(index)}
+                      className={`relative h-[1.9px] flex-1 cursor-pointer transition-colors duration-500 before:absolute before:-inset-y-[12px] before:inset-x-0 before:content-[''] ${
+                        isActive ? "bg-black" : "bg-black/20 hover:bg-black/40"
+                      }`}
+                    />
+                  );
+                })}
+              </div>
+            )}
 
-                <div className="flex items-center gap-[15px] mt-[40px]">
-                  {/* <div className="w-[45px] h-[45px] bg-gray-500 rounded-full"></div> */}
-                  <div> 
-                    <p className="font-semibold text-[20px] !mb-0">{testimonial.name}</p>
-                    <p className="text-sm text-[#B8B8B8] text-[17px]">{testimonial.company}</p>
-                  </div>
-                </div>
-              </motion.div>
-            </SwiperSlide>
-          ))}
-        </Swiper>
+            <Swiper
+              modules={[EffectFade]}
+              effect="fade"
+              fadeEffect={{ crossFade: true }}
+              speed={600}
+              loop={hasMany}
+              allowTouchMove={hasMany}
+              onSwiper={(swiper) => {
+                swiperRef.current = swiper;
+              }}
+              onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
+              className={hasMany ? "mt-(--space-60)" : ""}
+            >
+              {testimonials.map((t, index) => (
+                <SwiperSlide key={index} className="bg-white">
+                  <blockquote className="!mb-0">
+                    <p className="text-subtitle-2 text-black !mb-0">“{t.quote}”</p>
+                    <p className="mt-[20px] text-description text-[#555555] !mb-0">{t.body}</p>
+                  </blockquote>
+                  <p className="mt-(--space-66) text-subtitle text-black !mb-0">{t.name}</p>
+                  <p className="mt-[5px] text-description-2 text-[#4A5565] !mb-0">{t.role}</p>
+                </SwiperSlide>
+              ))}
+            </Swiper>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
 };
 
-export default Testimonials;
+export default TestimonialsSec;

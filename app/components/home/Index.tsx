@@ -3,15 +3,17 @@
 import React from "react";
 
 import HeroSection from "./sections/HeroSection";
-import RecentProjects from "./sections/Project";
+import CtaBannerSec from "./sections/CtaBannerSec";
 import Testimonials from "./sections/Testimonials";
-import ProdSec from "./sections/ProdSec";
+import ProdSec from "./sections/ProdSec-v2";
 
-import AboutSec from "./sections/AboutSec";
+import AboutSec from "../../components/home/sections/AboutSec-v2";
+import SectorsSec from './sections/SectorsSec'
+import WhatWeDoSec from './sections/WhatWeDoSec'
 import IndustriesServed from "./sections/IndustriesServed";
 import { Home } from "@/types/Home";
 import ProjectsSec from "../v2/home/sections/ProjectsSec";
-import { ProjectsData } from "@/app/(v2)/v2/home/data";
+import { aboutData, ProjectsData, sectorsData, whatWeDoData, testimonialsData, ctaBannerData } from "@/app/(v2)/v2/home/data";
 
 type typeData = {
   data: {
@@ -66,13 +68,17 @@ const Index = ({
   return (
     <div>
       <HeroSection data={homeData} />
+      <AboutSec content={aboutData} data={homeData} />
       <ProdSec data={typeData} />
-      <IndustriesServed data={homeData} />
-      <AboutSec data={homeData} />
+      <SectorsSec data={sectorsData} />
+      
+      {/* <IndustriesServed data={homeData} /> */}
       {/* <ProcessTimeline data={homeData} /> */}
       {/* <RecentProjects data={projectData} /> */}
       <ProjectsSec data={projectsData} />
-      <Testimonials data={homeData} />
+      <WhatWeDoSec data={whatWeDoData} />
+      <Testimonials data={testimonialsData} />
+      <CtaBannerSec data={ctaBannerData} />
     </div>
   );
 };
