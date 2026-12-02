@@ -109,7 +109,7 @@ const HeroSection = ({ data }: { data: Home }) => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: STAGGER * 3, ease: EASE }}
             >
-              <ArrowButton href="/about-us" label="Talk With Us" />
+              <ArrowButton href="/contact-us" label="Talk With Us" />
             </motion.div>
           </div>
 
