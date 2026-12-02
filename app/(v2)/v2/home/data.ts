@@ -248,7 +248,7 @@ export const ctaBannerData: CtaBannerData = {
   description:
     "Send us your drawings, a brief or an idea for your lighting supply. We will return a specification and indicative cost within one working day. Send your project now. ",
   bgImage: "/assets/img/v2/home/cta/bg.jpg",
-  cta: { label: "Talk To Us", href: "/contact-us" },
+  cta: { label: "Talk With Us", href: "/contact-us" },
 };
 
 // Testimonials
