@@ -21,6 +21,29 @@ const ProjectList: React.FC<FrameworkSectionProps> = ({
   return (
     <section className=" ">
       <div className="container">
+        <article className="group mb-10 md:mb-12 lg:mb-15">
+          <div className="flex items-start justify-between gap-[20px]">
+            <h3 className="text-subtitle text-black whitespace-pre-line line-clamp-2 mb-2">
+              Harvey Nichols
+            </h3>
+          </div>
+          <p className="text-description-2 text-[#4A5565] !mb-0">
+            Industry: Retail
+            <span className="mx-[10px]">|</span>
+            Scope: Interior Lighting
+          </p>
+          <div className="mt-[16px] lg:mt-[25px]">
+            <figure className="h-[250px] md:h-[380px] lg:h-[425px] xl:h-[475px] w-full overflow-hidden">
+              <Image
+                className="h-full w-full object-cover object-center"
+                src="https://dl.dropboxusercontent.com/scl/fi/ay4oepu128rqejue17wl1/1793971728420about-second-banner.jpg?rlkey=uh17oxn4pg36lbwddm1efuqxc&dl=0"
+                alt="Harvey Nichols interior lighting project"
+                width={1920}
+                height={900}
+              />
+            </figure>
+          </div>
+        </article>
         {data.length === 0 ? (
           <p className="text-center text-lg text-black leading-[1.4]">
             No projects found
@@ -62,7 +85,7 @@ const ProjectList: React.FC<FrameworkSectionProps> = ({
                       Scope: {project.scope}
                     </p>
                     <div className="mt-[16px] lg:mt-[25px]">
-                      <figure className="h-[325px] md:h-[380px] lg:h-[425px] xl:h-[475px] w-full overflow-hidden">
+                      <figure className="h-[250px] md:h-[380px] lg:h-[425px] xl:h-[475px] w-full overflow-hidden">
                         <div className="h-full w-full">
                           <Image
                             className="h-full w-full object-cover object-center   group-hover:scale-[1.1] transition-all ease-in-out duration-500"
