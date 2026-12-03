@@ -339,6 +339,37 @@ const FAQ_SCHEMAS: Record<string, { name: string; text: string }[]> = {
       text: "Zone-based planning, layered lighting, warm colour temperature, CRI of 90 or above, dimming and scenes, and careful glare control."
     }
   ],
+  "retail-store-lighting-design": [
+    {
+      name: "What is retail lighting design?",
+      text: "Retail lighting design is the planning of light across a store, from the shopfront to the cash desk. It covers layers, zones, colour quality and controls, so lighting guides shoppers and presents products accurately."
+    },
+    {
+      name: "What is the best lighting for a retail store?",
+      text: "A layered scheme works best. General light keeps the space comfortable, while focused light highlights products, walls and displays. High colour rendering and flexible track lighting suit most formats."
+    },
+    {
+      name: "Why is track lighting used in retail stores?",
+      text: "Spotlights on a track can be moved and re-aimed whenever the layout or collection changes. This avoids rewiring and lets new displays be lit quickly."
+    },
+    {
+      name: "How should fitting rooms be lit?",
+      text: "Light should come from the front and sides of the mirror, not only from above. Use the same colour temperature as the sales floor, high colour rendering and no glare in the mirror."
+    },
+    {
+      name: "What is R9 and why does it matter in retail lighting?",
+      text: "R9 measures how well a light source renders saturated red. It affects skin tones, red fabrics and packaging, so it matters most in fashion, beauty and food retail."
+    },
+    {
+      name: "How bright should a retail store be?",
+      text: "It depends on the store type and positioning. EN 12464-1 gives recommended values for sales and checkout areas. Premium stores often use lower general light with more contrast."
+    },
+    {
+      name: "How do retail brands keep lighting consistent across stores?",
+      text: "They set a written specification for each store format, with approved fittings and colour temperatures. Using one supplier keeps product batches consistent, and planned replacement stock protects the look over time."
+    }
+  ],
+  
 };
 const BASE_URL = "https://www.microlights.com";
 
