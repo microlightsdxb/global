@@ -5,6 +5,7 @@ import { menuItems } from "./menuItems";
 import Image from "next/image";
 import { ChevronDown } from "lucide-react";
 import { gsap } from "gsap";
+import { createPortal } from "react-dom";
 
 import { useStore } from "@/app/store/productType";
 import {
@@ -14,6 +15,14 @@ import {
   FaYoutube,
 } from "react-icons/fa";
 import Link from "next/link"; 
+
+// Shared timing for the drawer slide, overlay fade and icon morph.
+// MENU_DURATION / MENU_EASE must match the drawer's duration-500 and
+// ease-[cubic-bezier(0.45,0,0.55,1)] classes (power2.inOut).
+const MENU_DURATION = 0.5;
+const MENU_EASE = "power2.inOut";
+const HAMBURGER_POINTS =
+  "50,150 440,150 440,190 50,190 50,300 440,300 440,340 50,340";
 
 const MobileNav = () => {
   const setType = useStore((state)=>state.setType)
@@ -34,32 +43,57 @@ const MobileNav = () => {
     },[])
   const [activeDropdown, setActiveDropdown] = useState<number | null>(null);
   const [menuOpen, setMenuOpen] = useState(false); // State for menu visibility
+
+  // The overlay and drawer are portalled to <body>. The header animates with
+  // transform/translate, which would otherwise make it the containing block for
+  // these fixed elements (drawer collapses to header height and loses its background).
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
+  // Lock page scroll while the menu is open so the page (and header) can't move behind it
+  useEffect(() => {
+    if (!menuOpen) return;
+    const html = document.documentElement;
+    const body = document.body;
+    const prevHtml = html.style.overflow;
+    const prevBody = body.style.overflow;
+    html.style.overflow = "hidden";
+    body.style.overflow = "hidden";
+    return () => {
+      html.style.overflow = prevHtml;
+      body.style.overflow = prevBody;
+    };
+  }, [menuOpen]);
   const pathRef = useRef(null);
   const actualPath =
     "456.851,0 245,212.564 33.149,0 0.708,32.337 212.669,245.004 0.708,457.678 33.149,490 245,277.443 456.851,490 489.292,457.678 277.331,245.004 489.292,32.337 ";
 
-  const handleClose = () => {
-    const finalPath =
-      "50,150 440,150 440,190 50,190 50,300 440,300 440,340 50,340";
-    if (pathRef.current) {
-      gsap.to(pathRef.current, {
-        attr: { points: finalPath },
-        duration: 0.5, // Adjust duration for smooth animation
-        onComplete: () => {
-          setTimeout(() => setMenuOpen(false)); // Shorter delay for better UX
-        },
-      });
+  // Start the close icon as the hamburger so the first open morphs too
+  useEffect(() => {
+    if (mounted && pathRef.current) {
+      gsap.set(pathRef.current, { attr: { points: HAMBURGER_POINTS } });
     }
+  }, [mounted]);
+
+  // Icon morph runs alongside the drawer slide (same duration and easing)
+  const morphIcon = (points: string) => {
+    if (!pathRef.current) return;
+    gsap.to(pathRef.current, {
+      attr: { points },
+      duration: MENU_DURATION,
+      ease: MENU_EASE,
+      overwrite: true,
+    });
+  };
+
+  const handleClose = () => {
+    morphIcon(HAMBURGER_POINTS);
+    setMenuOpen(false);
   };
 
   const handleMenuOpen = () => {
-    if (pathRef.current) {
-      gsap.to(pathRef.current, {
-        attr: { points: actualPath },
-        duration: 0.8,
-      });
-    }
-    setMenuOpen(!menuOpen);
+    morphIcon(actualPath);
+    setMenuOpen(true);
   };
 
   return (
@@ -101,17 +135,22 @@ const MobileNav = () => {
         </div>
       </nav>
 
+      {mounted && createPortal(
+      <>
       {/* Overlay */}
-      {menuOpen && (
-        <div
-          className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm"
-          onClick={() => setMenuOpen(false)} // Clicking outside closes menu
-        ></div>
-      )}
+      <div
+        data-lenis-prevent
+        aria-hidden="true"
+        className={`fixed inset-0 z-[60] bg-black/50 backdrop-blur-sm lg:hidden transition-opacity duration-500 ease-[cubic-bezier(0.45,0,0.55,1)] ${
+          menuOpen ? "opacity-100" : "opacity-0 pointer-events-none"
+        }`}
+        onClick={handleClose} // Clicking outside closes menu
+      ></div>
 
       {/* Sliding Menu */}
       <div
-        className={`fixed top-0 right-0 z-50 h-full w-[300px] bg-white shadow-2xl transform transition-transform duration-500 
+        data-lenis-prevent
+        className={`fixed top-0 right-0 z-[70] h-dvh w-[300px] max-w-full overflow-y-auto overscroll-contain bg-white shadow-2xl transform transition-transform duration-500 ease-[cubic-bezier(0.45,0,0.55,1)] lg:hidden
           ${menuOpen ? "translate-x-0" : "translate-x-full"}`}
       >
         <div className="min-h-full px-6 pt-[30px] pb-[40px] flex flex-col relative">
@@ -180,7 +219,7 @@ const MobileNav = () => {
 
                      {activeDropdown === index && item.title == "Services" && services.map((service: {name:string,slug:string}, subIndex) => (
                                   <div key={subIndex}>
-                                  <Link href={`/services/${service.slug}`} onClick={()=>setMenuOpen(false)}>
+                                  <Link href={`/services/${service.slug}`} onClick={handleClose}>
                                       <div className="hover:bg-black/5 pl-3 pr-[80px] py-2 rounded-[8px] transition-transform duration-300 hover:scale-105 flex justify-between items-center">
                                         <p className="m-0 p-0 text-[16px]">
                                           {service.name}
@@ -194,7 +233,7 @@ const MobileNav = () => {
                                       {item.children.map((item, subIndex) => (
                                         <Link href={item.url} key={subIndex} onClick={() => {
                                           setType(item.title.split(" ")[0]);
-                                          setMenuOpen(false);
+                                          handleClose();
                                           if (item.title === "Our Testimonials") {
                                             setScrollToSection("testimonials");
                                           }
@@ -215,7 +254,7 @@ const MobileNav = () => {
                 <li key={index} className="pb-2">
                   <Link
                     href={item.url}
-                    onClick={() => setMenuOpen(false)}
+                    onClick={handleClose}
                     className="font-semibold"
                   >
                     {item.title}
@@ -229,7 +268,7 @@ const MobileNav = () => {
             <li>
               <Link
                 href="/contact-us"
-                onClick={() => setMenuOpen(false)}
+                onClick={handleClose}
                 className="font-semibold"
               >
                 Contact Us
@@ -255,6 +294,9 @@ const MobileNav = () => {
           </div>
         </div>
       </div>
+      </>,
+      document.body
+      )}
     </div>
   );
 };
