@@ -369,6 +369,32 @@ const FAQ_SCHEMAS: Record<string, { name: string; text: string }[]> = {
       text: "They set a written specification for each store format, with approved fittings and colour temperatures. Using one supplier keeps product batches consistent, and planned replacement stock protects the look over time."
     }
   ],
+  "linear-led-strip-lighting-guide": [
+    {
+      name: "What is linear lighting?",
+      text: "Linear lighting produces a continuous line of light instead of a single point. It uses LED profiles, LED strips or LED neon, and suits coves, shelves, counters and architectural lines."
+    },
+    {
+      name: "What is the difference between LED strip lighting and linear lighting?",
+      text: "Linear lighting is the wider category. LED strip is one way to achieve it, using flexible tape in a profile. A linear LED profile is a rigid, complete luminaire."
+    },
+    {
+      name: "What is LED neon flex used for?",
+      text: "LED neon flex gives a smooth, dot-free line. It suits bar fronts, feature outlines, signage-style details and damp or outdoor areas, depending on its IP rating."
+    },
+    {
+      name: "How do you avoid dots in LED strip lighting?",
+      text: "Use an opal diffuser and a dense LED layout, and allow enough distance between the strip and the diffuser. LED neon flex also gives a smooth line with no visible dots."
+    },
+    {
+      name: "Where should LED strip drivers be placed?",
+      text: "24 Vdc strips need remote drivers. Place them where they can be reached for maintenance, with access panels, and keep cable runs short to limit voltage drop."
+    },
+    {
+      name: "Can linear lighting be used outdoors?",
+      text: "Yes, with a suitable IP rating. NEONSTRIP 3D1615 is rated IP67 and NEONSTRIP 1616F is rated IP65, and both suit indoor and outdoor use."
+    }
+  ],
   
 };
 const BASE_URL = "https://www.microlights.com";
