@@ -67,7 +67,7 @@ const Filter = ({
           transition={{ duration: 0.3 }}
         >
           <h1 className="text-2xl text-black mb-[15px] md:mb-[28px] leading-[1.3]">
-            lighting projects
+            Lighting Projects
           </h1>
         </motion.div>
 
@@ -96,7 +96,10 @@ const Filter = ({
                     boxShadow: "none",
                     "&:hover": { borderBottom: "1px solid #fff" },
                   }),
-                  valueContainer: (provided) => ({ ...provided, paddingLeft: 0 }),
+                  valueContainer: (provided) => ({
+                    ...provided,
+                    paddingLeft: 0,
+                  }),
                   singleValue: (provided) => ({ ...provided, color: "white" }),
                   placeholder: (provided) => ({ ...provided, color: "white" }),
                   input: (provided) => ({ ...provided, color: "white" }),
@@ -113,7 +116,8 @@ const Filter = ({
                       : state.isFocused
                         ? "#a1a1a1"
                         : "white",
-                    color: state.isSelected || state.isFocused ? "white" : "black",
+                    color:
+                      state.isSelected || state.isFocused ? "white" : "black",
                     padding: "10px",
                   }),
                   menu: (provided) => ({
@@ -124,7 +128,6 @@ const Filter = ({
                 }}
               />
             </div>
-
           </div>
 
           {/* Original desktop filter layout */}
