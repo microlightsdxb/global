@@ -17,7 +17,7 @@ const Pjctslider = ({ data }: { data: { data: { images: string[], name:string ,t
   // console.log(data)
   const thumbnailalts = data?.data?.thumbnailAlt;
   return (
-    <section className="">
+    <section className="pb-10">
       <motion.div
          initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
