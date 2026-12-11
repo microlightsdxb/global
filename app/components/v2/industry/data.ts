@@ -16,6 +16,7 @@ export const industryPage = {
   industries: [
     {
       title: "Retail & Fashion",
+      slug: "retail-fashion-lighting-solutions",
       description:
         "Create compelling retail experiences with lighting that enhances merchandise, highlights architectural details, and strengthens brand identity.",
       linkLabel: "Explore Retail & Fashion",
@@ -26,7 +27,7 @@ export const industryPage = {
       description:
         "Enhance offices and commercial environments with lighting that supports productivity, visual comfort, and architectural character.",
       linkLabel: "Explore Commercial",
-      image: `${assetRoot}/commercial.jpg`,
+      image: `${assetRoot}/commercial1.jpg`,
     },
     {
       title: "Industrial & Warehouse",
@@ -40,14 +41,14 @@ export const industryPage = {
       description:
         "Create welcoming, distinctive destinations with lighting that elevates guest comfort and reinforces the character of each property.",
       linkLabel: "Explore Hospitality",
-      image: `${assetRoot}/hospitality.jpg`,
+      image: `${assetRoot}/hospitality.avif`,
     },
     {
       title: "Residential",
       description:
         "Bring homes to life with layered lighting that balances comfort, functionality, and personal style.",
       linkLabel: "Explore Residential",
-      image: `${assetRoot}/residential.jpg`,
+      image: `${assetRoot}/residential1.jpg`,
     },
     {
       title: "Healthcare",
@@ -93,10 +94,26 @@ export const industryPage = {
         answer:
           "The timeline depends on the project size and complexity, but most lighting designs can be developed within 1–3 weeks, from initial brief to final design.",
       },
-      { question: "Do you work from architects’ drawings?", answer: "" },
-      { question: "Can you match an existing specification?", answer: "" },
-      { question: "Do you handle installation as well?", answer: "" },
-      { question: "What does a design package include?", answer: "" },
+      {
+        question: "Do you work from architects’ drawings?",
+        answer:
+          "Yes. We can review architectural drawings and use them to develop a lighting layout that fits the space, design intent, and project requirements.",
+      },
+      {
+        question: "Can you match an existing specification?",
+        answer:
+          "Yes. Share the existing fixture schedule or specification and we can help identify suitable matching products or alternatives.",
+      },
+      {
+        question: "Do you handle installation as well?",
+        answer:
+          "We can coordinate with your project team and advise on product selection and installation requirements. The exact support depends on the project scope.",
+      },
+      {
+        question: "What does a design package include?",
+        answer:
+          "A typical package can include lighting layouts, product recommendations, lighting calculations, and guidance on controls, tailored to the project brief.",
+      },
     ],
   },
   projectCallout: {

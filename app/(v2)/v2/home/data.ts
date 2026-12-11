@@ -144,7 +144,7 @@ export type ProjectItem = {
 
 export type ProjectsData = {
   title: string;
-  description: string;
+  description?: string;
   projects: ProjectItem[];
   cta: { label: string; href: string };
 };

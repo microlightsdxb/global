@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import ArrowButton from "@/app/components/v2/common/ArrowButton";
+import Reveal, { REVEAL_STAGGER } from "@/app/components/v2/common/Reveal";
 
 export type FaqItem = { question: string; answer: string };
 
@@ -38,10 +39,12 @@ export default function Faq({ title, description, link, items, titleClassName = 
     <section className="bg-white py-[var(--section-space)]">
       <div className="container grid gap-[40px] lg:grid-cols-[740fr_780fr] lg:gap-0">
         <div className="lg:pr-[40px]">
-          <h2 className={`heroTitle !tracking-normal text-black ${titleClassName}`}>{title}</h2>
-          <p className="text-description mt-[clamp(18px,calc(30*100vw/1920),30px)] max-w-[480px] text-[#555] !mb-0">
-            {description}
-          </p>
+          <Reveal>
+            <h2 className={`heroTitle !tracking-normal text-black ${titleClassName}`}>{title}</h2>
+          </Reveal>
+          <Reveal delay={REVEAL_STAGGER} className="mt-[clamp(18px,calc(30*100vw/1920),30px)] max-w-[480px]">
+            <p className="text-description text-[#555] !mb-0">{description}</p>
+          </Reveal>
           <ArrowButton
             href={link.href}
             label={link.label}
@@ -56,30 +59,35 @@ export default function Faq({ title, description, link, items, titleClassName = 
             return (
               <div
                 key={item.question}
-                className="border-b border-[#ccc] py-[clamp(24px,calc(40*100vw/1920),40px)] first:pt-0 last:border-b-0 last:pb-0"
+                className="relative py-[clamp(24px,calc(40*100vw/1920),40px)] first:pt-0 last:pb-0"
               >
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  aria-controls={panelId}
-                  onClick={() => setActive(isOpen ? -1 : index)}
-                  className="flex w-full cursor-pointer items-start justify-between gap-[24px] text-left"
-                >
-                  <span className="text-subtitle-2 text-black">{item.question}</span>
-                  <ToggleIcon open={isOpen} />
-                </button>
-                <div
-                  id={panelId}
-                  className={`grid transition-[grid-template-rows,opacity] duration-400 ease-out ${
-                    isOpen && item.answer ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-                  }`}
-                >
-                  <div className="overflow-hidden">
-                    <p className="text-description max-w-[730px] pt-[clamp(14px,calc(25*100vw/1920),25px)] text-[#555] !mb-0">
-                      {item.answer}
-                    </p>
+                {index < items.length - 1 && (
+                  <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-[#ccc]" />
+                )}
+                <Reveal delay={(index + 1) * REVEAL_STAGGER}>
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    onClick={() => setActive(isOpen ? -1 : index)}
+                    className="flex w-full cursor-pointer items-start justify-between gap-[24px] text-left"
+                  >
+                    <span className="text-subtitle-2 text-black">{item.question}</span>
+                    <ToggleIcon open={isOpen} />
+                  </button>
+                  <div
+                    id={panelId}
+                    className={`grid transition-[grid-template-rows,opacity] duration-400 ease-out ${
+                      isOpen && item.answer ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <p className="text-description max-w-[730px] pt-[clamp(14px,calc(25*100vw/1920),25px)] text-[#555] !mb-0">
+                        {item.answer}
+                      </p>
+                    </div>
                   </div>
-                </div>
+                </Reveal>
               </div>
             );
           })}

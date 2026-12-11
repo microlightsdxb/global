@@ -19,6 +19,10 @@ export const contactPage = {
       {
         name: "Dubai",
         label: "Headquarters",
+        mapTitle: "MICROLIGHTS LIGHTING\nL.L.C",
+        mapAddress: "Al Kuthban Bldg - Sheikh Zayed\nRd - Al Qouz Ind.first - Al Quoz -\nDubai - United Arab Emirates",
+        mapRating: "4.5",
+        mapReviewCount: "13",
         address: ["P.O. Box 23994, Al Kuthban Building, 1st Floor,", "Offices 106 & 107, Sheikh Zayed Road,", "Dubai, UAE"],
         tel: "+971 4 328 5488",
         mob: "+971 56 171 3002",
@@ -29,6 +33,10 @@ export const contactPage = {
       {
         name: "Logistics centre",
         label: "Dubai",
+        mapTitle: "Microlights Lighting\nWarehouse",
+        mapAddress: "Belhasa industrial warehouses -\nAl Qouz Ind.third - Al Quoz -\nDubai - United Arab Emirates",
+        mapRating: "4.3",
+        mapReviewCount: "3",
         address: ["Unit 6A Belhasa Trading Estate Al Quoz 3,", "Dubai, UAE."],
         tel: "+971 4 345 2031",
         mob: "+971 50 551 6449",

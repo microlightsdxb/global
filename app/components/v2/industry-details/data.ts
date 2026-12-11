@@ -4,6 +4,7 @@
 const assetRoot = "/assets/img/industry-details";
 
 export const industryDetails = {
+  slug: "retail-fashion-lighting-solutions",
   hero: {
     title: "Retail & Fashion Lighting Solutions",
     description:
@@ -72,10 +73,22 @@ export const industryDetails = {
         answer:
           "3000K–4000K usually works well, creating an inviting atmosphere while keeping fabrics and colours looking true.",
       },
-      { question: "Can you match lighting across stores?", answer: "" },
-      { question: "How do you highlight displays across zones?", answer: "" },
-      { question: "Do you supply for new fit-outs?", answer: "" },
-      { question: "Can you work to an existing brand specification?", answer: "" },
+      {
+        question: "Can you match lighting across stores?",
+        answer: "Yes. We can create a consistent lighting approach across locations while accounting for each store’s layout, finishes, and local requirements.",
+      },
+      {
+        question: "How do you highlight displays across zones?",
+        answer: "We combine ambient and accent lighting, selecting beam angles and colour quality to draw attention to key products without making the space feel uneven.",
+      },
+      {
+        question: "Do you supply for new fit-outs?",
+        answer: "Yes. We can work with your design and project teams during a new fit-out to recommend and supply lighting suited to the approved brief.",
+      },
+      {
+        question: "Can you work to an existing brand specification?",
+        answer: "Yes. Share the brand guidelines or existing specification and we can recommend lighting that supports the intended look and performance.",
+      },
     ],
   },
 

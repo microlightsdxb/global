@@ -15,7 +15,9 @@ export default function ContactPage() {
         breadcrumb={hero.breadcrumb}
         titleClassName="max-w-[8em] !tracking-normal"
         descriptionWidthClassName="max-w-[650px]"
-        heightClassName="h-[clamp(420px,calc(471*100vw/1920),471px)] min-h-[420px]"
+        heightClassName="h-[clamp(420px,calc(467*100vw/1920),467px)] min-h-[420px]"
+        imageWidth={1531}
+        imageHeight={467}
         overlayClassName=""
       />
       <ReachUs

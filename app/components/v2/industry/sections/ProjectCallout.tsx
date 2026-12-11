@@ -1,5 +1,6 @@
 import Image from "next/image";
 import BoxButton from "@/app/components/common/BoxButton";
+import Reveal, { REVEAL_STAGGER } from "@/app/components/v2/common/Reveal";
 
 export type ProjectCalloutProps = {
   title: string;
@@ -27,18 +28,15 @@ export default function ProjectCallout({
       <Image src={image} alt={imageAlt} fill sizes="100vw" className="-z-20 object-cover object-[center_60%]" />
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(81.21deg,#000000_13.51%,rgba(0,0,0,0.7)_46.92%,rgba(0,0,0,0)_81.69%),linear-gradient(0deg,rgba(0,0,0,0.2),rgba(0,0,0,0.2))]" />
       <div className="container">
-        <h2 className="section-title text-white">{title}</h2>
-        <p
-          className={`text-description mt-[clamp(18px,calc(30*100vw/1920),30px)] text-[#b8b8b8] !mb-0 ${descriptionClassName}`}
-        >
-          {description}
-        </p>
-        <BoxButton
-          href={link.href}
-          label={link.label}
-          tone="light"
-          className="mt-[clamp(28px,calc(50*100vw/1920),50px)]"
-        />
+        <Reveal>
+          <h2 className="section-title text-white">{title}</h2>
+        </Reveal>
+        <Reveal delay={REVEAL_STAGGER} className={`mt-[clamp(18px,calc(30*100vw/1920),30px)] ${descriptionClassName}`}>
+          <p className="text-description text-[#b8b8b8] !mb-0">{description}</p>
+        </Reveal>
+        <Reveal delay={REVEAL_STAGGER * 2} className="mt-[clamp(28px,calc(50*100vw/1920),50px)]">
+          <BoxButton href={link.href} label={link.label} tone="light" />
+        </Reveal>
       </div>
     </section>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Reveal, { REVEAL_STAGGER } from "@/app/components/v2/common/Reveal";
 import { industryPage } from "../data";
 
 // Line icons traced from the Figma frame; viewBoxes keep each icon's exact footprint (46px tall slot).
@@ -82,7 +83,9 @@ export default function Process() {
   return (
     <section className="bg-black py-[var(--section-space)] text-white">
       <div className="container">
-        <h2 className="heroTitle !tracking-normal max-w-[12.5em] text-white">{process.title}</h2>
+        <Reveal>
+          <h2 className="heroTitle !tracking-normal max-w-[12.5em] text-white">{process.title}</h2>
+        </Reveal>
         <div className="mt-[clamp(36px,calc(60*100vw/1920),60px)] grid gap-x-[clamp(24px,calc(40*100vw/1920),40px)] sm:grid-cols-2 lg:grid-cols-4 lg:border-t lg:border-[#333]">
           {process.steps.map((step, index) => (
             <article
@@ -96,11 +99,13 @@ export default function Process() {
                   active === index ? "scale-x-100" : "scale-x-0"
                 }`}
               />
-              <ProcessIcon name={step.title} />
-              <h3 className="text-subtitle mt-[clamp(20px,calc(36*100vw/1920),36px)] text-white">{step.title}</h3>
-              <p className="text-description-2 mt-[clamp(10px,calc(20*100vw/1920),20px)] max-w-[350px] text-[#b8b8b8] !mb-0">
-                {step.description}
-              </p>
+              <Reveal delay={(index + 1) * REVEAL_STAGGER}>
+                <ProcessIcon name={step.title} />
+                <h3 className="text-subtitle mt-[clamp(20px,calc(36*100vw/1920),36px)] text-white">{step.title}</h3>
+                <p className="text-description-2 mt-[clamp(10px,calc(20*100vw/1920),20px)] max-w-[350px] text-[#b8b8b8] !mb-0">
+                  {step.description}
+                </p>
+              </Reveal>
             </article>
           ))}
         </div>
