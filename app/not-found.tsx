@@ -1,6 +1,6 @@
 "use client";
 import React from "react"; 
-import "/app/globals.css";
+import "./globals.css";
 
 import { MdOutlineArrowForward } from "react-icons/md";
 import Link from "next/link";

@@ -41,7 +41,7 @@ const ArrowButton = (props: ArrowButtonProps) => {
   const { label, ariaLabel, tone = "light", className = "" } = props;
 
   const classes = `group flex w-fit flex-col ${tone === "dark" ? "text-black" : "text-white"} ${
-    label ? "gap-[13px]" : "gap-[11px] min-w-[clamp(32px,calc(43*100vw/1920),43px)] min-h-[clamp(34px,calc(45*100vw/1920),45px)]"
+    label ? "gap-[8px]" : "gap-[11px] min-w-[clamp(32px,calc(43*100vw/1920),43px)] min-h-[clamp(34px,calc(45*100vw/1920),45px)]"
   } ${className}`;
 
   const content = (

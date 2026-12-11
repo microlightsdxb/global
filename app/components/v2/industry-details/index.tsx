@@ -52,7 +52,7 @@ export default async function IndustryDetailsPage() {
       />
       <ProjectsSec
         data={ProjectsData}
-        titleClassName="heroTitle !tracking-normal max-w-[12.5em] text-black"
+        titleClassName="heroTitle !tracking-normal text-black"
         headingClassName="667px"
         showDivider={false}
         bottomDivider

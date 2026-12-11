@@ -12,7 +12,7 @@ import Script from 'next/script'
 
 const parkinSans = Parkinsans({
   variable: "--font-parkin-sans",
-  subsets: ["latin"], 
+  subsets: ["latin"],
 });
 
 export const metadata: Metadata = {

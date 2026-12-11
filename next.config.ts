@@ -11,7 +11,10 @@ const nextConfig: NextConfig = {
       'lucide-react',
     ],
   },
-  webpack(config) {
+  webpack(config, { dev }) {
+    // Production only: overriding Next's dev chunking (with fixed-name chunks) breaks module loading
+    // in `next dev` -> "Cannot read properties of undefined (reading 'call')".
+    if (dev) return config
     config.optimization.splitChunks = {
       chunks: 'all',
       maxInitialRequests: 25,
@@ -33,8 +36,10 @@ const nextConfig: NextConfig = {
     }
     return config
   },
-  /* Cache headers */
+  /* Cache headers (production only: dev chunk names are not content-hashed, so caching them as
+     immutable leaves the browser mixing old and new chunks -> "Cannot read properties of undefined (reading 'call')") */
   async headers() {
+    if (process.env.NODE_ENV !== "production") return [];
     return [
       {
         source: "/:path*\\.(svg|webp|avif|gif|jpg|jpeg|png|ico|woff|woff2|ttf|otf|js|css)",

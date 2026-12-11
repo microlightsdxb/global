@@ -52,7 +52,7 @@ const ProjectsSec = ({
         <div className="container">
           {/* Heading */}
           <div className="flex flex-col gap-[30px] md:flex-row md:items-end md:justify-between">
-            <div style={{ width: headingClassName || "560px", maxWidth: "100%" }}>
+            <div style={{ width: headingClassName || "560px", maxWidth: "100%", flexShrink: 0 }}>
               <Reveal>
                 <h2 className={titleClassName}>{data.title}</h2>
               </Reveal>
@@ -148,13 +148,12 @@ const ProjectsSec = ({
             </Swiper>
           </div>
 
-          <Reveal className="mt-[50px]">
-            <ArrowButton
-              href={data.cta.href}
-              label={data.cta.label}
-              tone="dark"
-            />
-          </Reveal>
+          <ArrowButton
+            href={data.cta.href}
+            label={data.cta.label}
+            tone="dark"
+            className="mt-[50px]"
+          />
         </div>
       </section>
       {bottomDivider && (

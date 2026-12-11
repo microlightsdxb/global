@@ -32,7 +32,7 @@ const fieldClass =
 const BriefForm = ({ form }: { form: ReachUsProps["form"] }) => (
   <form
     aria-label={form.title}
-    className="flex flex-1 flex-col bg-black px-[clamp(24px,calc(55*100vw/1920),55px)] pt-[clamp(32px,calc(55*100vw/1920),55px)] pb-[clamp(32px,calc(50*100vw/1920),50px)]"
+    className="flex flex-1 flex-col bg-black p-[clamp(24px,calc(55*100vw/1920),55px)]"
   >
     <h2 className="text-subtitle-2 text-white">{form.title}</h2>
     <div className="mt-[clamp(24px,calc(40*100vw/1920),40px)] flex flex-col gap-[clamp(32px,calc(48*100vw/1920),48px)]">
@@ -76,21 +76,21 @@ export default function ReachUs({ title, description, offices, form }: ReachUsPr
         </Reveal>
 
         <div className="mt-[clamp(32px,calc(50*100vw/1920),50px)] grid gap-[40px] xl:grid-cols-[845fr_610fr] xl:gap-[65px]">
-          <div className="grid gap-[40px] md:grid-cols-2 md:gap-[clamp(28px,calc(58*100vw/1920),58px)] xl:pl-[5px]">
+          <div className="grid gap-[40px] md:grid-cols-2 md:gap-[clamp(28px,calc(58*100vw/1920),58px)] 2xl:max-w-full 2xl:justify-self-start pl-[5px]">
             {offices.map((office, index) => (
               <Reveal key={office.name} delay={(index + 2) * REVEAL_STAGGER} className="flex flex-col">
                 <article className="flex flex-1 flex-col">
                   <h3 className="text-subtitle font-medium !leading-[34px] text-black">{office.name}</h3>
                   <div className="text-description !leading-[30px] !tracking-[-0.01em]">
                     <p className="font-medium text-[#555] !mb-0">{office.label}</p>
-                    <address className="min-h-[90px] font-light not-italic text-[#555]">
+                    <address className="min-h-[90px] font-light not-italic tracking-[-0.01em] text-[#555]">
                       {office.address.map((line) => (
                         <span key={line} className="block">
                           {line}
                         </span>
                       ))}
                     </address>
-                    <div className="mt-[clamp(20px,calc(33*100vw/1920),33px)] flex flex-col font-medium leading-[1.94444] text-black">
+                    <div className="mt-[clamp(20px,calc(30*100vw/1920),30px)] flex flex-col font-medium leading-[1.94444] text-black">
                       <p className="flex flex-wrap gap-x-[20px] !mb-0">
                         <a href={`tel:${office.tel.replace(/\s/g, "")}`} className="hover:underline">
                           Tel: {office.tel}
@@ -107,7 +107,7 @@ export default function ReachUs({ title, description, offices, form }: ReachUsPr
                   <MapEmbed
                     src={office.map}
                     title={`${office.name} ${office.label} location map`}
-                    className="w-[390px] max-w-full mt-[clamp(32px,calc(84*100vw/1920),84px)] xl:mt-auto"
+                    className="w-[390px] max-w-full mt-[clamp(32px,calc(84*100vw/1920),84px)] xl:mt-[84px]"
                     card={{
                       title: office.mapTitle || office.name,
                       address: office.mapAddress || office.address.join("\n"),
