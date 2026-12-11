@@ -110,6 +110,7 @@ export default function Projects({ title, items, link }: ProjectsProps) {
           href={link.href}
           label={link.label}
           tone="dark"
+          gap="13px"
           className="mt-[clamp(28px,calc(50*100vw/1920),50px)]"
         />
       </div>

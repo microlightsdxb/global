@@ -57,7 +57,7 @@ const BriefForm = ({ form }: { form: ReachUsProps["form"] }) => (
         ),
       )}
     </div>
-    <ArrowButton label={form.submitLabel} className="mt-[clamp(36px,calc(60*100vw/1920),60px)] !w-[132px]" />
+    <ArrowButton label={form.submitLabel} className="mt-[clamp(36px,calc(60*100vw/1920),60px)] !w-[132px]" gap="8px" />
   </form>
 );
 

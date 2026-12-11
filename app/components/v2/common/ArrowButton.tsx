@@ -24,6 +24,7 @@ type BaseProps = {
   ariaLabel?: string;
   tone?: "light" | "dark";
   className?: string;
+  gap?: string;
 };
 
 type LinkProps = BaseProps & { href: string; onClick?: never; type?: never; as?: never };
@@ -39,10 +40,12 @@ export type ArrowButtonProps = LinkProps | ButtonProps | StaticProps;
 
 const ArrowButton = (props: ArrowButtonProps) => {
   const { label, ariaLabel, tone = "light", className = "" } = props;
+  const gap = props.gap ?? (label ? "13px" : "11px");
 
   const classes = `group flex w-fit flex-col ${tone === "dark" ? "text-black" : "text-white"} ${
-    label ? "gap-[8px]" : "gap-[11px] min-w-[clamp(32px,calc(43*100vw/1920),43px)] min-h-[clamp(34px,calc(45*100vw/1920),45px)]"
+    label ? "" : "min-w-[clamp(32px,calc(43*100vw/1920),43px)] min-h-[clamp(34px,calc(45*100vw/1920),45px)]"
   } ${className}`;
+  const gapStyle = { gap };
 
   const content = (
     <>
@@ -56,7 +59,7 @@ const ArrowButton = (props: ArrowButtonProps) => {
 
   if (props.as === "span") {
     return (
-      <span aria-hidden={label ? undefined : true} className={classes}>
+      <span aria-hidden={label ? undefined : true} className={classes} style={gapStyle}>
         {content}
       </span>
     );
@@ -64,7 +67,7 @@ const ArrowButton = (props: ArrowButtonProps) => {
 
   if (props.href !== undefined) {
     return (
-      <Link href={props.href} aria-label={label ? undefined : ariaLabel} className={classes}>
+      <Link href={props.href} aria-label={label ? undefined : ariaLabel} className={classes} style={gapStyle}>
         {content}
       </Link>
     );
@@ -76,6 +79,7 @@ const ArrowButton = (props: ArrowButtonProps) => {
       onClick={props.onClick}
       aria-label={label ? undefined : ariaLabel}
       className={`${classes} cursor-pointer`}
+      style={gapStyle}
     >
       {content}
     </button>

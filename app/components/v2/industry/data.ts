@@ -37,7 +37,7 @@ export const industryPage = {
       image: `${assetRoot}/industrial-warehouse.jpg`,
     },
     {
-      title: "Hospitality",
+      title: "F&B and Hospitality",
       description:
         "Create welcoming, distinctive destinations with lighting that elevates guest comfort and reinforces the character of each property.",
       linkLabel: "Explore Hospitality",
