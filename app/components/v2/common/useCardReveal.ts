@@ -25,7 +25,6 @@ const useCardReveal = (listRef: RefObject<HTMLElement | null>) => {
       if (!cards.length) return;
 
       gsap.set(cards, { y: 120, rotate: 3, opacity: 0, transformOrigin: "0% 100%" });
-      gsap.set('[data-reveal="media"]', { "--clip": "100%" });
       gsap.set('[data-reveal="zoom"]', { scale: 1.35 });
       gsap.set('[data-reveal="content"]', { y: 30, opacity: 0 });
 
@@ -33,9 +32,6 @@ const useCardReveal = (listRef: RefObject<HTMLElement | null>) => {
       cards.forEach((card, i) => {
         const at = i * 0.14;
         tl.to(card, { y: 0, rotate: 0, opacity: 1, duration: 1.2, ease: "power4.out", clearProps: "transform,opacity" }, at);
-
-        const media = card.querySelector('[data-reveal="media"]');
-        if (media) tl.to(media, { "--clip": "0%", duration: 1.2, ease: "power4.inOut", clearProps: "--clip" }, at);
 
         const zoom = card.querySelector('[data-reveal="zoom"]');
         if (zoom) tl.to(zoom, { scale: 1, duration: 1.6, ease: "power3.out", clearProps: "transform" }, at);
@@ -54,6 +50,32 @@ const useCardReveal = (listRef: RefObject<HTMLElement | null>) => {
         ([entry]) => {
           if (!entry.isIntersecting) return;
           observer.disconnect();
+
+          // Choose the wipe direction when the row enters view, so viewport resizing before
+          // reveal uses the current breakpoint rather than the width at component mount.
+          const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
+          cards.forEach((card, i) => {
+            const media = card.querySelector<HTMLElement>('[data-reveal="media"]');
+            if (!media) return;
+
+            const direction = media.dataset.revealDirection;
+            const at = i * 0.14;
+            if (direction && !isDesktop) {
+              // Stacked rows on small screens: wipe the image in from the bottom up.
+              tl.set(media, { clipPath: "inset(100% 0% 0% 0%)" }, at);
+              tl.to(media, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.2, ease: "power4.inOut", clearProps: "clipPath" }, at);
+            } else if (direction === "left-to-right") {
+              tl.set(media, { clipPath: "inset(0% 100% 0% 0%)" }, at);
+              tl.to(media, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.2, ease: "power4.inOut", clearProps: "clipPath" }, at);
+            } else if (direction === "right-to-left") {
+              tl.set(media, { clipPath: "inset(0% 0% 0% 100%)" }, at);
+              tl.to(media, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.2, ease: "power4.inOut", clearProps: "clipPath" }, at);
+            } else {
+              tl.set(media, { "--clip": "100%" }, at);
+              tl.to(media, { "--clip": "0%", duration: 1.2, ease: "power4.inOut", clearProps: "--clip" }, at);
+            }
+          });
+
           tl.play();
         },
         { threshold: 0.1 }

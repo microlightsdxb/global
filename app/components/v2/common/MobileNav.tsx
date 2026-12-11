@@ -3,11 +3,10 @@
 import React, { useState, useRef ,useEffect} from "react";
 import { menuItems } from "./menuItems";
 import Image from "next/image";
-import { ChevronDown } from "lucide-react";
 import { gsap } from "gsap";
 import { createPortal } from "react-dom";
-
 import { useStore } from "@/app/store/productType";
+
 import {
   FaFacebookF,
   FaInstagram,
@@ -25,23 +24,7 @@ const HAMBURGER_POINTS =
   "50,150 440,150 440,190 50,190 50,300 440,300 440,340 50,340";
 
 const MobileNav = () => {
-  const setType = useStore((state)=>state.setType)
-  const setScrollToSection = useStore((state)=>state.setScrollToSection)
-   const [services, setServices] = useState<{name:string,slug:string}[]>([]); 
-  
-    useEffect(()=>{
-      const fetchServices = async() =>{
-        try {
-          const response = await fetch(`/api/admin/service`)
-          const data = await response.json()
-          setServices(data.data)
-        } catch (error) {
-          console.log(error)
-        }
-      }
-      fetchServices()
-    },[])
-  const [activeDropdown, setActiveDropdown] = useState<number | null>(null);
+  const setScrollToSection = useStore((state) => state.setScrollToSection);
   const [menuOpen, setMenuOpen] = useState(false);
 
   // The overlay and drawer are portalled to <body>. The header animates with
@@ -198,76 +181,24 @@ const MobileNav = () => {
 
           {/* Navigation Items */}
           <ul className="flex flex-col gap-4">
-            {menuItems.map((item, index) =>
-              item.children ? (
-                <li key={index}>
-                  <div
-                    className="pb-2 flex justify-between items-center cursor-pointer"
-                    onClick={() =>
-                      setActiveDropdown(activeDropdown === index ? null : index)
-                    }
-                  >
-                    <span className="font-semibold">{item.title}</span>
-                    <ChevronDown
-                      className={`transition-transform duration-300 ${
-                        activeDropdown === index ? "rotate-180" : ""
-                      }`}
-                    />
-                  </div>
-                  {/* Dropdown */}
-                 
-
-                     {activeDropdown === index && item.title == "Services" && services.map((service: {name:string,slug:string}, subIndex) => (
-                                  <div key={subIndex}>
-                                  <Link href={`/services/${service.slug}`} onClick={handleClose}>
-                                      <div className="hover:bg-black/5 pl-3 pr-[80px] py-2 rounded-[8px] transition-transform duration-300 hover:scale-105 flex justify-between items-center">
-                                        <p className="m-0 p-0 text-[16px]">
-                                          {service.name}
-                                        </p>
-                                      </div>
-                                    </Link>
-                                  </div>  
-                                  ))}
-                                  {activeDropdown === index && item.title !== "Services" && item.children?.length ? (
-                                      <div   className="py-1">
-                                      {item.children.map((item, subIndex) => (
-                                        <Link href={item.url} key={subIndex} onClick={() => {
-                                          setType(item.title.split(" ")[0]);
-                                          handleClose();
-                                          if (item.title === "Our Testimonials") {
-                                            setScrollToSection("testimonials");
-                                          }
-                                        }}>
-                                          <div className="hover:bg-black/5 pl-3 pr-[80px] py-2 rounded-[8px] transition-transform duration-300 hover:scale-105 flex justify-between items-center">
-                                            <p className="m-0 p-0 text-[16px]">
-                                              {item.title}
-                                            </p>
-                                          </div>
-                                        </Link>
-                                      ))}
-                                    </div>
-                                  ) : null}
-                </li>
-
-                
-              ) : (
-                <li key={index} className="pb-2">
-                  <Link
-                    href={item.url}
-                    onClick={handleClose}
-                    className="font-semibold"
-                  >
+            {menuItems.map((item, index) => (
+              <li key={index} className="pb-2">
+                {item.title === "Industries" ? (
+                  <Link href="/v2/industry" onClick={handleClose} className="font-semibold">
                     {item.title}
                   </Link>
-                </li>
-              )
-            )}
-            
+                ) : (
+                  <span aria-disabled="true" className="font-semibold">
+                    {item.title}
+                  </span>
+                )}
+              </li>
+            ))}
 
             {/* Contact Link */}
             <li>
               <Link
-                href="/contact-us"
+                href="/v2/contact"
                 onClick={handleClose}
                 className="font-semibold"
               >

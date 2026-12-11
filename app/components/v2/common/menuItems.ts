@@ -57,7 +57,7 @@ export const menuItems: MenuItem[] = [
     },
     {
       title:"Industries",
-      url:"#", // TODO: set the Industries page URL
+      url:"/v2/industry",
     },
     {
       title:"Projects",

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
-import { HoveredLink, Menu, MenuItem } from "./navbar-menu";
+import { Menu, MenuItem } from "./navbar-menu";
 import { menuItems } from "./menuItems";
 import MobileNav from "./MobileNav";
 import BoxButton from "./BoxButton";
@@ -17,23 +17,7 @@ type MenuItemType = {
 
 const Header = () => {
   const [active, setActive] = useState<string | null>(null);
-  const [services, setServices] = useState<{name:string,slug:string}[]>([]);
-  const setType = useStore((state)=>state.setType)
-  const setScrollToSection = useStore((state)=>state.setScrollToSection)
-
-  useEffect(()=>{
-    const fetchServices = async() =>{
-      try {
-        const response = await fetch(`/api/admin/service`)
-        const data = await response.json()
-        setServices(data.data)
-      } catch (error) {
-        console.log(error)
-      }
-    }
-    fetchServices()
-  },[])
-
+  const setScrollToSection = useStore((state) => state.setScrollToSection);
   // Hide on scroll down, show on scroll up
   const [hidden, setHidden] = useState(false);
 
@@ -100,48 +84,26 @@ const Header = () => {
         {/* Navigation */}
         <div className="flex items-center gap-[60px]">
           <Menu setActive={setActive}>
-            {menuItems.map((menuItem: MenuItemType, index) => (
-              <MenuItem
-                key={index}
-                setActive={setActive}
-                active={active}
-                url={menuItem.url}
-                item={menuItem.title}
-                nomenu={!menuItem.children?.length}
-              >
-                {menuItem.title == "Services" && services.map((service: {name:string,slug:string}, subIndex) => (
-                  <HoveredLink href={`/services/${service.slug}`} key={subIndex}>
-                    <div className="hover:bg-black/5 pl-3 pr-[80px] py-2 rounded-[8px] transition-transform duration-300 hover:scale-105 flex justify-between items-center">
-                      <p className="m-0 p-0 text-[16px]">
-                        {service.name}
-                      </p>
-                    </div>
-                  </HoveredLink>
-                ))}
-                {menuItem.title !== "Services" && menuItem.children?.length ? (
-                  <div className="grid grid-cols-1">
-                    {menuItem.children.map((item, subIndex) => (
-                      <HoveredLink href={item.url} key={subIndex} onClick={() => {
-                        setType(item.title.split(" ")[0]);
-                        if (item.title === "Our Testimonials") {
-                          setScrollToSection("testimonials");
-                        }
-                      }}>
-                        <div className="hover:bg-black/5 pl-3 pr-[80px] py-2 rounded-[8px] transition-transform duration-300 hover:scale-105 flex justify-between items-center">
-                          <p className="m-0 p-0 text-[16px]">
-                            {item.title}
-                          </p>
-                        </div>
-                      </HoveredLink>
-                    ))}
-                  </div>
-                ) : null}
-              </MenuItem>
-            ))}
+            {menuItems.map((menuItem: MenuItemType, index) =>
+              menuItem.title === "Industries" ? (
+                <MenuItem
+                  key={index}
+                  setActive={setActive}
+                  active={active}
+                  url="/v2/industry"
+                  item={menuItem.title}
+                  nomenu
+                />
+              ) : (
+                <span key={index} className="text-nav !mb-0 text-black">
+                  {menuItem.title}
+                </span>
+              ),
+            )}
           </Menu>
 
           {/* Contact */}
-          <BoxButton href="/contact-us" label="Contact" tone="dark" />
+          <BoxButton href="/v2/contact" label="Contact" tone="dark" />
         </div>
       </div>
     </header>

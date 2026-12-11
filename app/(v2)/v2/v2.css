@@ -1,5 +1,16 @@
 /* v2 styles */
 
+/* Hide the page scrollbar on V2 routes while keeping the page scrollable. */
+html:has(.v2-layout),
+body:has(.v2-layout) {
+  scrollbar-width: none;
+}
+
+html:has(.v2-layout)::-webkit-scrollbar,
+body:has(.v2-layout)::-webkit-scrollbar {
+  display: none;
+}
+
 /* Spacing */
 :root {
   --section-space: clamp(60px, calc(120 * 100vw / 1920), 120px); /* 60px → 120px at 1920 */
