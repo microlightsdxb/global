@@ -67,10 +67,10 @@ export const menuItems: MenuItem[] = [
       title:"Sustainability",
       url:"/sustainability",
     },
-    {
-      title:"Case Studies",
-      url:"#", // TODO: set the Case Studies page URL
-    },
+    // {
+    //   title:"Case Studies",
+    //   url:"#", // TODO: set the Case Studies page URL
+    // },
     {
       title:"Blogs",
       url:"/blog",

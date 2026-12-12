@@ -10,26 +10,26 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const projects = [
-    {
-        id: 1,
-        title: "Innovate. Illuminate. Inspire.",
-        subtitle: "Smart & Sustainable Lighting Solutions",
-        client: "MR Properties",
-        type: "5 Star Hilton Hotel & Branded Residences",
-        description: "Perched on the captivating Al Marjan Island...",
-        image: c01web2,
-        status: "Completed",
-    },
-    {
-        id: 2,
-        title: "Innovate. Illuminate. Inspire.",
-        subtitle: "Smart & Sustainable Lighting Solutions",
-        client: "MR Properties",
-        type: "5 Star Hilton Hotel & Branded Residences",
-        description: "Perched on the captivating Al Marjan Island...",
-        image: c01web2,
-        status: "Completed",
-    }
+  {
+    id: 1,
+    title: "Innovate. Illuminate. Inspire.",
+    subtitle: "Your Smart and Sustainable Lighting Company",
+    client: "MR Properties",
+    type: "5 Star Hilton Hotel & Branded Residences",
+    description: "Perched on the captivating Al Marjan Island...",
+    image: c01web2,
+    status: "Completed",
+  },
+  {
+    id: 2,
+    title: "Innovate. Illuminate. Inspire.",
+    subtitle: "Your Smart and Sustainable Lighting Company",
+    client: "MR Properties",
+    type: "5 Star Hilton Hotel & Branded Residences",
+    description: "Perched on the captivating Al Marjan Island...",
+    image: c01web2,
+    status: "Completed",
+  },
 ];
 
 const BannerSe = () => {

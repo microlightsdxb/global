@@ -16,13 +16,13 @@ export const heroData: HeroData = {
   slides: [
     {
       title: "Innovate.\nIlluminate. Inspire.",
-      subTitle: "Smart & Sustainable Lighting Solutions",
+      subTitle: "Your Smart and Sustainable Lighting Company",
       image: "/assets/img/v2/home/hero/2.jpg",
       alt: "Restaurant interior lit by Microlights pendant and architectural lighting",
     },
     {
       title: "Energy-Efficient Lighting\nSolutions for Smart Spaces",
-      subTitle: "Smart & Sustainable Lighting Solutions",
+      subTitle: "Your Smart and Sustainable Lighting Company",
       image: "/assets/img/v2/home/hero/3.jpg",
       alt: "Café counter with pendant and cove lighting",
     },

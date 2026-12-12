@@ -2,7 +2,7 @@ import Hero from "@/app/components/v2/industry/sections/Hero";
 import Faq from "@/app/components/v2/industry/sections/Faq";
 import ProjectCallout from "@/app/components/v2/industry/sections/ProjectCallout";
 import Introduction from "./sections/Introduction";
-// import Projects from "./sections/Projects";
+import Projects from "./sections/Projects";
 import { industryDetails } from "./data";
 import ProjectsSec from "../home/sections/ProjectsSec";
 import { projectData } from "../../home/Index";
@@ -21,14 +21,16 @@ export default async function IndustryDetailsPage() {
         //  description:
         //    "With completed projects across the Middle East, Europe and Asia our portfolio reflects a trusted regional presence spanning retail, hospitality, F&B, and commercial sectors.",
          // The API responds with { message, data: [...] }
-         projects: (projectData.data ?? []).map((item: projectData) => ({
+         projects: (projectData.data ?? [])
+           .filter((item: projectData) => item.industry?.trim().toLowerCase() === "retail")
+           .map((item: projectData) => ({
            title: item.client?.split(",")[0].trim(),
            industry: item.industry as string,
            scope: item.scope as string,
            image: item.thumbnail || item.images?.[0] || "",
            alt: item.thumbnailAlt || item.name,
            href: `/projects/${item.slug}`,
-         })),
+           })),
          cta: projects.link, // "view all projects" -> /projects, as in the design
        };
   return (
@@ -50,14 +52,14 @@ export default async function IndustryDetailsPage() {
         image={introduction.image}
         imageAlt={introduction.title}
       />
-      <ProjectsSec
+      {/* <ProjectsSec
         data={ProjectsData}
         titleClassName="heroTitle !tracking-normal text-black"
         headingClassName="667px"
         showDivider={false}
         bottomDivider
-      />
-      {/* <Projects title={projects.title} items={projects.items} link={projects.link} /> */}
+      /> */}
+      <Projects title={projects.title} items={projects.items} link={projects.link} />
       <div className="container">
         <hr className="border-black/10" />
       </div>
