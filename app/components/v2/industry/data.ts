@@ -40,7 +40,7 @@ export const industryPage = {
       title: "F&B and Hospitality",
       description:
         "Create welcoming, distinctive destinations with lighting that elevates guest comfort and reinforces the character of each property.",
-      linkLabel: "Explore Hospitality",
+      linkLabel: "Explore F&B and Hospitality",
       image: `${assetRoot}/hospitality.avif`,
     },
     {
