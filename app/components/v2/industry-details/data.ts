@@ -98,7 +98,7 @@ export const industryDetails = {
       "Let’s create a lighting solution that brings your space, brand, and shopper experience together.",
     link: {
       label: "Talk To Us",
-      href: "/contact-us",
+      href: "/contact",
       icon: `${assetRoot}/arrow-up-right.svg`,
     },
     image: `${assetRoot}/cta-background.jpg`,
