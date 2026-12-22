@@ -7,7 +7,7 @@ export const contactPage = {
   hero: {
     title: "Let's Talk About Your Project",
     description:
-      "Tell us about your requirements, and vision. Our team will help shape the right lighting solution from concept to completion.",
+      "Tell us about your requirements and vision. Our team will help shape the right lighting solution from concept to completion.",
     image: `${assetRoot}/hero.png`,
     breadcrumb: [{ label: "Home", href: "/" }, { label: "Contact Us" }],
   },
