@@ -30,9 +30,6 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const tagResponse = await fetch(`${process.env.BASE_URL}/api/admin/tags`);
-  const tagData = await tagResponse.json();
-
   return (
     <>
       <Script

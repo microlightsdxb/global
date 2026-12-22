@@ -66,23 +66,35 @@ const BriefForm = ({ form }: { form: ReachUsProps["form"] }) => (
 // contacts 18/30 black (4px apart); 88px -> 371px grayscale map, aligned to the bottom of the form.
 export default function ReachUs({ title, description, offices, form }: ReachUsProps) {
   return (
-    <section className="bg-white pt-[var(--section-space)] pb-[clamp(70px,calc(163*100vw/1920),163px)]">
+    <section className="bg-white pt-[var(--section-space)] ">
+      {/* pb-[clamp(70px,calc(163*100vw/1920),163px)] */}
       <div className="container">
         <Reveal>
           <h2 className="heroTitle !tracking-normal text-black">{title}</h2>
         </Reveal>
-        <Reveal delay={REVEAL_STAGGER} className="mt-[clamp(18px,calc(30*100vw/1920),30px)] max-w-[480px]">
+        <Reveal
+          delay={REVEAL_STAGGER}
+          className="mt-[clamp(18px,calc(30*100vw/1920),30px)] max-w-[480px]"
+        >
           <p className="text-description text-[#555] !mb-0">{description}</p>
         </Reveal>
 
         <div className="mt-[clamp(32px,calc(50*100vw/1920),50px)] grid gap-[40px] xl:grid-cols-[845fr_610fr] xl:gap-[65px]">
           <div className="grid gap-[40px] md:grid-cols-2 md:gap-[clamp(28px,calc(58*100vw/1920),58px)] 2xl:max-w-full 2xl:justify-self-start pl-[5px]">
             {offices.map((office, index) => (
-              <Reveal key={office.name} delay={(index + 2) * REVEAL_STAGGER} className="flex flex-col">
+              <Reveal
+                key={office.name}
+                delay={(index + 2) * REVEAL_STAGGER}
+                className="flex flex-col"
+              >
                 <article className="flex flex-1 flex-col">
-                  <h3 className="text-subtitle font-medium !leading-[34px] text-black">{office.name}</h3>
+                  <h3 className="text-subtitle font-medium !leading-[34px] text-black">
+                    {office.name}
+                  </h3>
                   <div className="text-description !leading-[30px] !tracking-[-0.01em]">
-                    <p className="font-medium text-[#555] !mb-0">{office.label}</p>
+                    <p className="font-medium text-[#555] !mb-0">
+                      {office.label}
+                    </p>
                     <address className="min-h-[90px] font-light not-italic tracking-[-0.01em] text-[#555]">
                       {office.address.map((line) => (
                         <span key={line} className="block">
@@ -92,14 +104,23 @@ export default function ReachUs({ title, description, offices, form }: ReachUsPr
                     </address>
                     <div className="mt-[clamp(20px,calc(30*100vw/1920),30px)] flex flex-col font-medium leading-[1.94444] text-black">
                       <p className="flex flex-wrap gap-x-[20px] !mb-0">
-                        <a href={`tel:${office.tel.replace(/\s/g, "")}`} className="hover:underline">
+                        <a
+                          href={`tel:${office.tel.replace(/\s/g, "")}`}
+                          className="hover:underline"
+                        >
                           Tel: {office.tel}
                         </a>
-                        <a href={`tel:${office.mob.replace(/\s/g, "")}`} className="hover:underline">
+                        <a
+                          href={`tel:${office.mob.replace(/\s/g, "")}`}
+                          className="hover:underline"
+                        >
                           Mob: {office.mob}
                         </a>
                       </p>
-                      <a href={`mailto:${office.email}`} className="w-fit hover:underline">
+                      <a
+                        href={`mailto:${office.email}`}
+                        className="w-fit hover:underline"
+                      >
                         Email: {office.email}
                       </a>
                     </div>
@@ -120,7 +141,10 @@ export default function ReachUs({ title, description, offices, form }: ReachUsPr
               </Reveal>
             ))}
           </div>
-          <Reveal delay={(offices.length + 2) * REVEAL_STAGGER} className="flex">
+          <Reveal
+            delay={(offices.length + 2) * REVEAL_STAGGER}
+            className="flex"
+          >
             <BriefForm form={form} />
           </Reveal>
         </div>

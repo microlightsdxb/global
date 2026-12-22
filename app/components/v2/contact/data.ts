@@ -7,23 +7,29 @@ export const contactPage = {
   hero: {
     title: "Let's Talk About Your Project",
     description:
-      "Tell us about your space, requirements, and vision. Our team will help shape the right lighting solution from concept to completion.",
+      "Tell us about your requirements, and vision. Our team will help shape the right lighting solution from concept to completion.",
     image: `${assetRoot}/hero.png`,
     breadcrumb: [{ label: "Home", href: "/" }, { label: "Contact Us" }],
   },
 
   reachUs: {
-    title: "Or Reach us Directly",
-    description: "Have a quick question? Get in touch with our team directly for guidance and support.",
+    title: "Reach us Directly",
+    description:
+      "Have a quick question? Get in touch with our team directly for guidance and support.",
     offices: [
       {
-        name: "Dubai",
-        label: "Headquarters",
+        name: "Headquarters",
+        label: "Dubai",
         mapTitle: "MICROLIGHTS LIGHTING\nL.L.C",
-        mapAddress: "Al Kuthban Bldg - Sheikh Zayed\nRd - Al Qouz Ind.first - Al Quoz -\nDubai - United Arab Emirates",
+        mapAddress:
+          "Al Kuthban Bldg - Sheikh Zayed\nRd - Al Qouz Ind.first - Al Quoz -\nDubai - United Arab Emirates",
         mapRating: "4.5",
         mapReviewCount: "13",
-        address: ["P.O. Box 23994, Al Kuthban Building, 1st Floor,", "Offices 106 & 107, Sheikh Zayed Road,", "Dubai, UAE"],
+        address: [
+          "Al Kuthban Building Offices 106 and 107 P.O. Box 213893 Sheikh Zayed Road Dubai, UAE",
+          // "Offices 106 & 107, Sheikh Zayed Road,",
+          // "Dubai, UAE",
+        ],
         tel: "+971 4 328 5488",
         mob: "+971 56 171 3002",
         email: "info@microlightsgroup.ae",
@@ -34,7 +40,8 @@ export const contactPage = {
         name: "Logistics centre",
         label: "Dubai",
         mapTitle: "Microlights Lighting\nWarehouse",
-        mapAddress: "Belhasa industrial warehouses -\nAl Qouz Ind.third - Al Quoz -\nDubai - United Arab Emirates",
+        mapAddress:
+          "Belhasa industrial warehouses -\nAl Qouz Ind.third - Al Quoz -\nDubai - United Arab Emirates",
         mapRating: "4.3",
         mapReviewCount: "3",
         address: ["Unit 6A Belhasa Trading Estate Al Quoz 3,", "Dubai, UAE."],
@@ -59,7 +66,7 @@ export const contactPage = {
   },
 
   callToAction: {
-    title: "Prefer to Talk it Through?",
+    title: "",
     description:
       "Have questions about your project? Our team is here to discuss your requirements and explore the right lighting approach.",
     link: { label: "Talk To Us", href: "/contact-us" },
