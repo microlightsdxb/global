@@ -26,6 +26,9 @@ export default function ContactPage() {
         offices={reachUs.offices}
         form={briefForm}
       />
+      <div className="container" aria-hidden="true">
+        <hr className="translate-y-[clamp(32px,calc(64*100vw/1920),64px)] border-0 border-t border-black/35" />
+      </div>
       {/* <ProjectCallout
         title={callToAction.title}
         description={callToAction.description}
