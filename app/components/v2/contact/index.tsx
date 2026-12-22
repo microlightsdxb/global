@@ -26,14 +26,14 @@ export default function ContactPage() {
         offices={reachUs.offices}
         form={briefForm}
       />
-      <ProjectCallout
+      {/* <ProjectCallout
         title={callToAction.title}
         description={callToAction.description}
         link={callToAction.link}
         image={callToAction.image}
         imageAlt={callToAction.title}
         descriptionClassName="max-w-[800px]"
-      />
+      /> */}
     </main>
   );
 }

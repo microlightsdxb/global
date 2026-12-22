@@ -8,6 +8,8 @@ import GoogleTagManager from "../components/common/GoogleTagManager";
 import HeadInjector from "../components/common/HeadInjector";
 import Header from "../components/v2/common/Header";
 import FloatingContact from "../components/v2/common/FloatingContact";
+import connectDB from "@/lib/mongodb";
+import Tag from "@/models/Tags";
 
 const parkinSans = Parkinsans({
   variable: "--font-parkin-sans",
@@ -29,14 +31,16 @@ export default async function V2GroupLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const tagResponse = await fetch(`${process.env.BASE_URL}/api/admin/tags`);
-  const tagData = await tagResponse.json();
+  await connectDB();
+  const tag = (await Tag.findOne({}).select("headerScript").lean()) as {
+    headerScript?: string;
+  } | null;
 
   return (
     <>
       <body className={`${parkinSans.variable} antialiased`}>
 
-        <HeadInjector html={tagData.tag.headerScript} />
+        <HeadInjector html={tag?.headerScript || ""} />
         <SmoothScroll />
         <Header />
         {children}

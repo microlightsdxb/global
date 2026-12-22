@@ -1,11 +1,11 @@
 import Index from "@/app/components/v2/home/Index";
 import type { Metadata } from "next";
+import { getHomeMetadata, getHomePageData } from "@/app/lib/homePageData";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const response = await fetch(`${process.env.BASE_URL}/api/admin/home`, { next: { revalidate: 60 } });
-  const data = await response.json();
-  const metadataTitle = data?.data?.metaTitle || "Microlights";
-  const metadataDescription = data?.data?.metaDescription || "Microlights";
+  const data = await getHomeMetadata();
+  const metadataTitle = data?.metaTitle || "Microlights";
+  const metadataDescription = data?.metaDescription || "Microlights";
 
   return {
     title: metadataTitle,
@@ -21,18 +21,6 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomeV2() {
-  try {
-    const response = await fetch(`${process.env.BASE_URL}/api/admin/home`, { next: { revalidate: 60 } });
-    const data = await response.json();
-    const typeResponse = await fetch(`${process.env.BASE_URL}/api/admin/product/type`, { next: { revalidate: 60 } });
-    const typeData = await typeResponse.json();
-    const projectResponse = await fetch(`${process.env.BASE_URL}/api/admin/project`, { next: { revalidate: 60 } });
-    const projectData = await projectResponse.json();
-
-    return (
-      <Index homeData={data.data} typeData={typeData} projectData={projectData} />
-    );
-  } catch (error) {
-    console.log(error);
-  }
+  const { home, types, projects } = await getHomePageData();
+  return <Index homeData={home} typeData={{ data: types }} projectData={{ data: projects }} />;
 }
