@@ -2,12 +2,15 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { HoveredLink, Menu, MenuItem } from "./navbar-menu";
 import { menuItems } from "./menuItems";
 import MobileNav from "./MobileNav";
 import BoxButton from "./BoxButton";
 import { useStore } from "@/app/store/productType";
+import HomeNotice from "./HomeNotice";
+import { HOME_NOTICE_EXPIRES_AT } from "./homeNoticeExpiry";
 
 type MenuItemType = {
   title: string;
@@ -15,7 +18,50 @@ type MenuItemType = {
   children?: { title: string; url: string }[];
 };
 
-const Header = () => {
+const Header = ({ noticeActive = false }: { noticeActive?: boolean }) => {
+  const pathname = usePathname();
+  const barRef = useRef<HTMLDivElement>(null);
+  const [noticeExpired, setNoticeExpired] = useState(!noticeActive);
+  const [noticeDismissed, setNoticeDismissed] = useState(false);
+  const [noticeClosing, setNoticeClosing] = useState(false);
+  const [headerHeight, setHeaderHeight] = useState(0);
+  const showNotice = pathname === "/" && !noticeExpired && !noticeDismissed;
+
+  useEffect(() => {
+    if (!noticeClosing) return;
+    const timeout = window.setTimeout(() => setNoticeDismissed(true), 300);
+    return () => window.clearTimeout(timeout);
+  }, [noticeClosing]);
+
+  const closeNotice = () => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setNoticeDismissed(true);
+    } else {
+      setNoticeClosing(true);
+    }
+  };
+
+  useEffect(() => {
+    if (!noticeActive) return;
+    const updateExpiry = () => setNoticeExpired(Date.now() >= HOME_NOTICE_EXPIRES_AT);
+    updateExpiry();
+    const timeout = window.setTimeout(updateExpiry, Math.max(0, HOME_NOTICE_EXPIRES_AT - Date.now()));
+    document.addEventListener("visibilitychange", updateExpiry);
+    return () => {
+      window.clearTimeout(timeout);
+      document.removeEventListener("visibilitychange", updateExpiry);
+    };
+  }, [noticeActive]);
+
+  useLayoutEffect(() => {
+    if (!showNotice || !barRef.current) return;
+    const header = barRef.current;
+    const measure = () => setHeaderHeight(header.getBoundingClientRect().height);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, [showNotice]);
   const [active, setActive] = useState<string | null>(null);
   const [services, setServices] = useState<{name:string,slug:string}[]>([]);
   const setType = useStore((state)=>state.setType)
@@ -75,21 +121,32 @@ const Header = () => {
   const isHidden = hidden && !active;
 
   return (
+    <>
+    {/* With the notice, the bar stays fixed and the header slides under it. The header gets
+        no z-index here, so MobileNav's drawer (z-70) still stacks above the notice (z-20). */}
+    <div ref={barRef} className={showNotice ? "fixed top-0 z-50 w-full pointer-events-none" : "contents"}>
+      {showNotice && (
+        <div className={`relative z-20 grid transition-[grid-template-rows,opacity] duration-300 ease-in-out ${noticeClosing ? "grid-rows-[0fr] opacity-0 pointer-events-none" : "grid-rows-[1fr] opacity-100 pointer-events-auto"}`}>
+          <div className="min-h-0 overflow-hidden">
+            <HomeNotice onClose={closeNotice} />
+          </div>
+        </div>
+      )}
     <header
       // Translate only while hidden — a transform would break MobileNav's fixed drawer
-      className={`${entered ? "v2-header-in" : "v2-header-pre"} lg:py-[22px] fixed top-0 w-full z-50 bg-white shadow-xs transition-[translate] duration-500 ease-in-out ${
+      className={`${entered ? "v2-header-in" : "v2-header-pre"} ${showNotice ? "relative pointer-events-auto" : "lg:py-[22px] fixed top-0 z-50"} w-full bg-white shadow-xs transition-[translate] duration-500 ease-in-out ${
         isHidden ? "-translate-y-full" : ""
       }`}
     >
-      <MobileNav />
-      <div className="container-fluid left-spacing pr-[47px] lg:flex items-center justify-between gap-20 hidden">
+      <MobileNav inFlow={showNotice} />
+      <div className={`container-fluid left-spacing pr-[47px] lg:flex items-center justify-between gap-20 hidden ${showNotice ? "lg:py-[22px]" : ""}`}>
         {/* Logo */}
         <div className="logo-sec">
           <Link href="/" onClick={()=>{setScrollToSection('')}}>
           <Image
             src="/assets/img/logo.svg"
             alt="Lighting Solutions Dubai"
-            title="Microlights" 
+            title="Microlights"
             width={220}
             height={58}
             className="pointer-events-none w-[clamp(180px,calc(180px+(100vw-1024px)*40/896),220px)] h-auto"
@@ -145,6 +202,9 @@ const Header = () => {
         </div>
       </div>
     </header>
+    </div>
+    {showNotice && <div aria-hidden="true" className={noticeClosing ? "transition-[height] duration-300 ease-in-out" : ""} style={{ height: noticeClosing ? 0 : headerHeight }} />}
+    </>
   );
 };
 

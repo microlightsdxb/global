@@ -5,6 +5,7 @@ import "../globals.css";
 import "../(v2)/v2/v2.css";
 import SmoothScroll from "../components/common/SmoothScroll";
 import Header from "../components/common/Header";
+import { HOME_NOTICE_EXPIRES_AT } from "../components/common/homeNoticeExpiry";
 import Footer from "../components/common/Footer";
 import FloatingContact from "../components/common/FloatingContact";
 import { Toaster } from "@/components/ui/sonner"
@@ -55,7 +56,7 @@ export default async function RootLayout({
         </noscript>
         {/* <HeadInjector html={tagData.tag.headerScript} /> */}
         <SmoothScroll />
-        <Header />
+        <Header noticeActive={Date.now() < HOME_NOTICE_EXPIRES_AT} />
         {children}
         <Toaster />
         <Footer />

@@ -24,7 +24,7 @@ const MENU_EASE = "power2.inOut";
 const HAMBURGER_POINTS =
   "50,150 440,150 440,190 50,190 50,300 440,300 440,340 50,340";
 
-const MobileNav = () => {
+const MobileNav = ({ inFlow = false }: { inFlow?: boolean }) => {
   const setType = useStore((state)=>state.setType)
   const setScrollToSection = useStore((state)=>state.setScrollToSection)
    const [services, setServices] = useState<{name:string,slug:string}[]>([]); 
@@ -99,7 +99,7 @@ const MobileNav = () => {
   return (
     <div>
       {/* Navbar */}
-      <nav className="w-full bg-white text-white tanspheader py-4 absolute top-[-1px] z-10 lg:hidden shadow-xs">
+      <nav className={`w-full bg-white text-white tanspheader py-4 z-10 lg:hidden shadow-xs ${inFlow ? "relative" : "absolute top-[-1px]"}`}>
         <div className="container flex items-center justify-between">
           <div className="logo-sec">
           <Link href="/" onClick={()=>{setScrollToSection('')}}> <Image
