@@ -5,7 +5,7 @@ const HomeNotice = ({ onClose }: { onClose: () => void }) => (
         <p>To all of our clients, please note that we have had a technical issue with our info inbox and our 24-hour WhatsApp phone system.</p>
         <p className="mt-1 lg:mt-0">We therefore apologies to any clients, or potential clients, that wrote to us in 2026 and who did not receive a response.</p>
         <p className="mt-1 lg:mt-0">
-          Please note that our <a className="font-semibold underline underline-offset-2" href="mailto:info@microlightsgroup.ae">company email</a> and <a className="font-semibold underline underline-offset-2" href="https://wa.me/971561713002">24-hour company WhatsApp</a> is now fully up and running, and please do not hesitate to contact us of all your lighting needs.
+          Please note that our <a className="font-semibold underline underline-offset-2" href="mailto:info@microlightsgroup.ae">company email</a> and <a className="font-semibold underline underline-offset-2" href="https://wa.me/971561713002">24-hour company WhatsApp</a> is now fully up and running, and please do not hesitate to contact us for all your lighting needs.
         </p>
       </div>
       <button
